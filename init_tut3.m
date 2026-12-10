@@ -3,5 +3,5 @@ init_muscle_MEE;
 init_muscle_MEF;
 %% Controller initialization
 controller_settings;
-%% Peturbation settings
+%% Peturbation Settings
 perturbation_control;
