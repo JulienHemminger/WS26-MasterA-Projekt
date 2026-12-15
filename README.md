@@ -33,4 +33,4 @@
 Welche Annahmen sind biologisch, welche nicht (sind also Vereinfachungen)? 
 Was müsste man tun, damit es biologisch realistisch wird?**
 
-* lenghts of upper arm / lower arm / hand+fingers are realistic
+* lenghts of upper/lower arm and hand+fingers are realistic
