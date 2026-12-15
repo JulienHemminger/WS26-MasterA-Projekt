@@ -2,7 +2,9 @@
 
 ## Implementierung
 
-1. Arm und Muskeln fertig bauen (Schulter, Handgelenk usw.).
+~~1. Arm und Muskeln fertig bauen (Schulter, Handgelenk usw.).~~  
+  2. Muskeln parametrisieren und initialisieren
+
 
 * Für den Vortrag: Welche biologischen Konzepte haben wir verwendet? Welche Annahmen sind biologisch, welche nicht (sind also Vereinfachungen)? Was müsste man tun, damit es biologisch realistisch wird?
 

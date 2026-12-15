@@ -1,0 +1,5 @@
+Parameter Hand+Finger
+Length	0.18
+d	0.09
+Mass	0.5
+I	0.0014
