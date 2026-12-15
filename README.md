@@ -4,6 +4,8 @@
 
 ~~* Arm und Muskeln fertig bauen (Schulter, Handgelenk usw.).~~  
 * Muskeln parametrisieren und initialisieren,
+ in der Literatur nachschauen, wie man die parametrisieren muss
+
 
 * Eventuell andere Visualisierung:
     den Arm menschenähnlicher aussehen lassen und Muskeln sichtbar machen,
