@@ -7,7 +7,7 @@ l_CE_norm = l_CE/MusParam.CE.l_CEopt;
 rho = ActParam.c * ActParam.eta * l_CE_norm * (ActParam.k-1) / (ActParam.k-l_CE_norm);
 a   = (ActParam.q_0+(rho*u)^ActParam.nu) / (1+(rho*u)^ActParam.nu);
 
-% Guenther et al. 2007
+% Guenther et al. 2007, https://pubmed.ncbi.nlm.nih.gov/17598125/
 if l_CE >= MusParam.CE.l_CEopt %descending branch
     F_isom = exp( - ( abs( ((l_CE_norm)-1)/MusParam.CE.DeltaW_limb_des ) )^MusParam.CE.v_CElimb_des );
 else %ascending branch
