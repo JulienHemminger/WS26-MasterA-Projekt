@@ -14,24 +14,22 @@ open_system('TwoSegmentArm_Musclesr2020a')
 
 ## Implementierung
 
-~~\* Arm und Muskeln fertig bauen (Schulter, Handgelenk usw.).~~
+* ~~Arm und Muskeln fertig bauen (Schulter, Handgelenk usw.).~~
 
-* Muskeln parametrisieren und initialisieren,
-  in der Literatur nachschauen, wie man die parametrisieren muss. angle limits per joint? e.g. upper arm cannot be inside lower arm
-  * to test: controller der range-of-motion abtastet? oder mit key input?
+- ~~Muskeln parametrisieren und initialisieren,~~\
+  ~~in der Literatur nachschauen, wie man die parametrisieren muss. angle limits per joint? e.g. upper arm cannot be inside lower arm~~
 
-* Eventuell andere Visualisierung:
-  den Arm menschenähnlicher aussehen lassen und Muskeln sichtbar machen,
-  Torso-block hinzufügen – ist auch nützlich zum Testen und Debuggen.
+- ~~Visualisierung:~~\
+  ~~Torso- und Handflächen-Block (keine Muskeln visualisieren. Ist teuer, aufwendig, macht alles komplizierter)~~
 
-* Steuerung bauen, um einen Kreis (fixer Mittelpunkt, fixer Radius, also eventuell hardcoden)
+- Steuerung bauen, um einen Kreis (fixer Mittelpunkt, fixer Radius, also eventuell hardcoden)
   mit den Fingerspitzen zu zeichnen.
 
-* Wenn Zeit bleibt: Kreise mit beliebigen Mittelpunkten zeichnen.
+- Wenn Zeit bleibt: Kreise mit beliebigen Mittelpunkten zeichnen.
 
-* Wenn Zeit bleibt: Kreise mit beliebigem Radius zeichnen.
+- Wenn Zeit bleibt: Kreise mit beliebigem Radius zeichnen.
 
-* Wenn Zeit bleibt: auf allgemeine Pfade verallgemeinern
+- Wenn Zeit bleibt: auf allgemeine Pfade verallgemeinern
   (z. B. Ellipsen, Quadrate, Strichmännchen malen, Schreibschrift schreiben?).
 
 ## Vortrag
