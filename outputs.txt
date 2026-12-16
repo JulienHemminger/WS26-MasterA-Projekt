@@ -1,0 +1,35 @@
+>> [x_ref, y_ref, t] = generate_circle_trajectory(0, -0.50, 0.02, 2, 0.01);
+>> [theta1, theta2, theta3] = inverse_kinematics_planar_arm(x_ref, y_ref, 0.335, 0.263, 0.18, 0);
+>> plot_trajectory_tracking
+Reference joint ranges [rad]: shoulder=[-1.114, -0.992], elbow=[1.699, 1.837], wrist=[0.000, 0.000].
+Prepared joint-specific reflex targets: 201 samples over 2.000 s.
+MEE ranges [m] shoulder/elbow/wrist: [0.0636, 0.0666] / [0.1339, 0.1373] / [0.0914, 0.0914].
+MEF ranges [m] shoulder/elbow/wrist: [0.1153, 0.1184] / [0.0446, 0.0480] / [0.0905, 0.0905].
+Scalar Constant-block defaults: MEE=0.0914 m, MEF=0.0905 m.
+Feedforward excitation defaults: MEE=0.200, MEF=0.200.
+Reference: 201 samples, t=[0.000, 2.000] s, x=[-0.0200, 0.0200] m, y=[-0.5200, -0.4800] m.
+Warning: Simscape Solver Configuration block 'TwoSegmentArm_Musclesr2020a/Solver Configuration' specifies that the
+simulation be started from steady state. However, because Simscape Multibody does not currently support this option it
+will ignore this setting. Use warning('off','sm:sli:setup:compile:SteadyStateStartNotSupported') to turn this warning
+message off. 
+> In plot_trajectory_tracking (line 32) 
+Muscle activation mean [min,max], lower/upper limit occupancy:
+  shoulder MEE 0.231 [0.188,0.453] 0.0/0.0%; MEF 0.063 [0.000,0.096] 5.2/0.0%
+  elbow    MEE 0.000 [0.000,0.000] 100.0/0.0%; MEF 0.340 [0.297,0.642] 0.0/0.0%
+  wrist    MEE 0.138 [0.134,0.200] 0.0/0.0%; MEF 0.144 [0.140,0.200] 0.0/0.0%
+Simulation: 2015 overlapping samples, t=[0.000, 2.000] s; joint ranges [rad] shoulder=[-0.926, 0.000], elbow=[0.000, 1.233], wrist=[-0.070, 0.013].
+Joint-angle RMS errors [deg]: shoulder 23.283, elbow 46.584, wrist 0.694.
+Position RMS: x=0.117722 m, y=0.176674 m, Euclidean=0.212302 m. Peak=0.312442 m at 0.4020 s; start=0.278718 m; end=0.188081 m.
+Position ranges [m]: reference x=[-0.0200, 0.0200], y=[-0.5200, -0.4800]; simulation x=[-0.2604, 0.1061], y=[-0.7780, -0.6307].
+Cycle checkpoints (ref -> sim; angles in degrees):
+    0% t=0.000: xy (0.020,-0.500)->(0.000,-0.778) m, shoulder -58.0->0.0, elbow 101.3->0.0; error=0.279 m
+   25% t=0.500: xy (0.000,-0.480)->(-0.194,-0.663) m, shoulder -62.9->-48.1, elbow 105.3->55.6; error=0.267 m
+   50% t=1.000: xy (-0.020,-0.500)->(-0.208,-0.656) m, shoulder -62.5->-49.9, elbow 101.3->56.4; error=0.244 m
+   75% t=1.500: xy (-0.000,-0.520)->(-0.090,-0.677) m, shoulder -57.7->-41.0, elbow 97.4->58.1; error=0.181 m
+  100% t=2.000: xy (0.020,-0.500)->(-0.041,-0.678) m, shoulder -58.0->-37.4, elbow 101.3->59.1; error=0.188 m
+MEE/MEF activation at those checkpoints (shoulder, elbow, wrist):
+    0%: shoulder 0.45/0.00, elbow 0.00/0.64, wrist 0.20/0.20
+   25%: shoulder 0.20/0.08, elbow 0.00/0.36, wrist 0.13/0.14
+   50%: shoulder 0.20/0.09, elbow 0.00/0.33, wrist 0.13/0.14
+   75%: shoulder 0.21/0.08, elbow 0.00/0.31, wrist 0.14/0.14
+  100%: shoulder 0.23/0.06, elbow 0.00/0.33, wrist 0.14/0.14
