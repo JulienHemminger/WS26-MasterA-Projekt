@@ -1,5 +1,17 @@
 # WS26-MasterA-Projekt
 
+### Getting started
+
+In MATLAB, set the project root as the current folder, then add the source and
+model folders to the path:
+
+```matlab
+addpath('src', 'models')
+addpath('src/init_muscles');
+init
+open_system('TwoSegmentArm_Musclesr2020a')
+```
+
 ## Implementierung
 
 ~~\* Arm und Muskeln fertig bauen (Schulter, Handgelenk usw.).~~
