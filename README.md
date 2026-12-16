@@ -25,6 +25,8 @@ open_system('TwoSegmentArm_Musclesr2020a')
 - Steuerung bauen, um einen Kreis (fixer Mittelpunkt, fixer Radius, also eventuell hardcoden)
   mit den Fingerspitzen zu zeichnen.
 
+- wie geht man dass am besten an?
+
 - Wenn Zeit bleibt: Kreise mit beliebigen Mittelpunkten zeichnen.
 
 - Wenn Zeit bleibt: Kreise mit beliebigem Radius zeichnen.
