@@ -11,10 +11,16 @@ mode_MEF = 3; % 1 = feedforward, 2 = feedback, 3 = feedforward + feedback
 
 % Feedforward control
 u_open_MEF = 0.2;  % Match the extensor baseline to avoid a resting torque bias
+u_open_MEF_shoulder = u_open_MEF;
+u_open_MEF_elbow = 0.3;
+u_open_MEF_wrist = u_open_MEF;
 
 % Feedback control (stretch reflex)
 lambda_MEF_0 = Param_Mus_MEF.CE.l_CE_init; % Initial contractile-element length [m]
-k_MEF = 15;          % Increased moderately because elbow flexor output is below saturation
+k_MEF = 15;
+k_MEF_shoulder = k_MEF;
+k_MEF_elbow = 80;
+k_MEF_wrist = k_MEF;
 
 
 %% Extensor controller parameter (MEE in the model)
@@ -25,7 +31,10 @@ u_open_MEE = 0.2;  % Feedforward stimulus for the extensor muscle
 
 % Feedback control (stretch reflex)
 lambda_MEE_0 = Param_Mus_MEE.CE.l_CE_init; % Initial contractile-element length [m]
-k_MEE = 15;          % Increased moderately because shoulder extensor output is below saturation
+k_MEE = 15;
+k_MEE_shoulder = k_MEE;
+k_MEE_elbow = k_MEE;
+k_MEE_wrist = k_MEE;
 lambda_MEE = lambda_MEE_0;
 lambda_MEF = lambda_MEF_0;
 lambda_MEE_shoulder_ws = [];

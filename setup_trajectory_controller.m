@@ -62,6 +62,12 @@ fprintf('Scalar Constant-block defaults: MEE=%.4f m, MEF=%.4f m.\n', ...
 fprintf('Feedforward excitation defaults: MEE=%.3f, MEF=%.3f.\n', ...
     u_open_MEE, u_open_MEF);
 fprintf('Reflex gains: k_MEE=%.1f, k_MEF=%.1f.\n', k_MEE, k_MEF);
+fprintf(['Joint reflex gains [1/m] shoulder MEE/MEF=%.1f/%.1f, ' ...
+    'elbow=%.1f/%.1f, wrist=%.1f/%.1f.\n'], ...
+    k_MEE_shoulder, k_MEF_shoulder, k_MEE_elbow, k_MEF_elbow, ...
+    k_MEE_wrist, k_MEF_wrist);
+fprintf(['MEF feedforward excitation shoulder/elbow/wrist=%.2f/%.2f/%.2f.\n'], ...
+    u_open_MEF_shoulder, u_open_MEF_elbow, u_open_MEF_wrist);
 
 model = 'TwoSegmentArm_Musclesr2020a';
 load_system(fullfile(projectRoot, 'models', [model '.slx']));
@@ -119,6 +125,57 @@ function configureMuscleGroup(muscleGroupPath, jointName)
         ['u_MEF_' jointName]);
     configureActivationLog(extensorControllerPath, ...
         ['u_MEE_' jointName]);
+    configureReflexGain(flexorControllerPath, 'k_MEF', ...
+        ['k_MEF_' jointName]);
+    configureReflexGain(extensorControllerPath, 'k_MEE', ...
+        ['k_MEE_' jointName]);
+    configureFeedforward(flexorControllerPath, 'u_open_MEF', ...
+        ['u_open_MEF_' jointName]);
+    configureMuscleLengthLog(flexorControllerPath, 'MEF', jointName);
+    configureMuscleLengthLog(extensorControllerPath, 'MEE', jointName);
+    configureWorkspaceLog(muscleGroupPath, 'M_MTU1', ...
+        ['tau_MEF_' jointName], 'TrajectoryTorqueLog_MEF');
+    configureWorkspaceLog(muscleGroupPath, 'M_MTU2', ...
+        ['tau_MEE_' jointName], 'TrajectoryTorqueLog_MEE');
+    configureWorkspaceLog(muscleGroupPath, 'Sum', ...
+        ['tauNet_' jointName], 'TrajectoryTorqueLog_Net');
+    if strcmp(jointName, 'elbow')
+        configureWorkspaceLog(muscleGroupPath, 'qdot2', ...
+            'qdot_elbow', 'TrajectoryVelocityLog');
+    end
+end
+
+function configureFeedforward(controllerPath, feedforwardBlockName, ...
+        feedforwardVariableName)
+    blockNames = {feedforwardBlockName, [feedforwardBlockName '1']};
+    for k = 1:numel(blockNames)
+        blockPath = [controllerPath '/' blockNames{k}];
+        if getSimulinkBlockHandle(blockPath) == -1
+            error('setup_trajectory_controller:MissingFeedforward', ...
+                'Could not find feedforward block %s.', blockPath);
+        end
+        if ~strcmp(get_param(blockPath, 'BlockType'), 'Constant')
+            error('setup_trajectory_controller:UnexpectedFeedforward', ...
+                'Expected a Constant block at %s.', blockPath);
+        end
+        set_param(blockPath, 'Value', feedforwardVariableName);
+    end
+end
+
+function configureReflexGain(controllerPath, gainBlockName, gainVariableName)
+    gainBlockNames = {gainBlockName, [gainBlockName '1']};
+    for k = 1:numel(gainBlockNames)
+        gainBlockPath = [controllerPath '/' gainBlockNames{k}];
+        if getSimulinkBlockHandle(gainBlockPath) == -1
+            error('setup_trajectory_controller:MissingReflexGain', ...
+                'Could not find reflex gain block %s.', gainBlockPath);
+        end
+        if ~strcmp(get_param(gainBlockPath, 'BlockType'), 'Gain')
+            error('setup_trajectory_controller:UnexpectedReflexGain', ...
+                'Expected a Gain block at %s.', gainBlockPath);
+        end
+        set_param(gainBlockPath, 'Gain', gainVariableName);
+    end
 end
 
 function configureActivationLog(controllerPath, variableName)
@@ -128,16 +185,52 @@ function configureActivationLog(controllerPath, variableName)
             'Could not find controller output saturation at %s.', saturationPath);
     end
 
-    logBlockPath = [controllerPath '/TrajectoryActivationLog'];
+    configureWorkspaceLog(controllerPath, 'Saturation1', variableName, ...
+        'TrajectoryActivationLog');
+end
+
+function configureMuscleLengthLog(controllerPath, muscleName, jointName)
+    configureWorkspaceLog(controllerPath, ['Ice_' muscleName], ...
+        ['lCE_' muscleName '_' jointName], ...
+        ['TrajectoryCELog_' muscleName]);
+    configureWorkspaceLog(controllerPath, ['lambda_' muscleName], ...
+        ['lambdaRef_' muscleName '_' jointName], ...
+        ['TrajectoryLambdaLog_' muscleName]);
+end
+
+function configureWorkspaceLog(controllerPath, sourceBlockName, ...
+        variableName, logBlockName)
+    sourceBlockPath = [controllerPath '/' sourceBlockName];
+    if getSimulinkBlockHandle(sourceBlockPath) == -1
+        error('setup_trajectory_controller:MissingSignalSource', ...
+            'Could not find signal source block %s.', sourceBlockPath);
+    end
+
+    logBlockPath = [controllerPath '/' logBlockName];
+    if strcmp(sourceBlockName, 'Saturation1')
+        logPosition = [1370 350 1510 380];
+    elseif strncmp(sourceBlockName, 'Ice_', 4)
+        logPosition = [1370 390 1510 420];
+    elseif strcmp(sourceBlockName, 'M_MTU1')
+        logPosition = [1540 350 1680 380];
+    elseif strcmp(sourceBlockName, 'M_MTU2')
+        logPosition = [1540 390 1680 420];
+    elseif strcmp(sourceBlockName, 'Sum')
+        logPosition = [1540 430 1680 460];
+    elseif strcmp(sourceBlockName, 'qdot2')
+        logPosition = [1370 470 1510 500];
+    else
+        logPosition = [1370 430 1510 460];
+    end
     if getSimulinkBlockHandle(logBlockPath) == -1
         add_block('simulink/Sinks/To Workspace', logBlockPath, ...
             'VariableName', variableName, ...
             'SaveFormat', 'Timeseries', ...
-            'Position', [1370 350 1510 380]);
+            'Position', logPosition);
     else
         if ~strcmp(get_param(logBlockPath, 'VariableName'), variableName)
-            error('setup_trajectory_controller:ActivationLogNameConflict', ...
-                'The activation logger at %s has an unexpected variable name.', ...
+            error('setup_trajectory_controller:SignalLogNameConflict', ...
+                'The signal logger at %s has an unexpected variable name.', ...
                 logBlockPath);
         end
         set_param(logBlockPath, 'SaveFormat', 'Timeseries');
@@ -145,8 +238,8 @@ function configureActivationLog(controllerPath, variableName)
 
     lineHandles = get_param(logBlockPath, 'LineHandles');
     if lineHandles.Inport == -1
-        add_line(controllerPath, 'Saturation1/1', ...
-            'TrajectoryActivationLog/1', 'autorouting', 'on');
+        add_line(controllerPath, [sourceBlockName '/1'], ...
+            [logBlockName '/1'], 'autorouting', 'on');
     end
 end
 

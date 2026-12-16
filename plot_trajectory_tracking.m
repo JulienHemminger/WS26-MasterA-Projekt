@@ -20,16 +20,48 @@ y_ref = y_ref(:);
 theta1_ref = theta1(:);
 theta2_ref = theta2(:);
 theta3_ref = theta3(:);
+if numel(t_ref) < 2 || t_ref(1) ~= 0 || any(diff(t_ref) <= 0)
+    error('plot_trajectory_tracking:InvalidReferenceTime', ...
+        'The reference time must start at zero and increase over at least two samples.');
+end
+
+L1 = 0.335;
+L2 = 0.263;
+L3 = 0.18;
+referenceHandAngle = theta1_ref + theta2_ref + theta3_ref;
+x_fk_ref = L1 .* sin(theta1_ref) + ...
+    L2 .* sin(theta1_ref + theta2_ref) + ...
+    L3 .* sin(referenceHandAngle);
+y_fk_ref = -L1 .* cos(theta1_ref) - ...
+    L2 .* cos(theta1_ref + theta2_ref) - ...
+    L3 .* cos(referenceHandAngle);
+referenceKinematicsError = hypot(x_fk_ref - x_ref, y_fk_ref - y_ref);
+fprintf('IK/FK reference consistency: max position error %.3g m.\n', ...
+    max(referenceKinematicsError));
 fprintf(['Reference joint ranges [rad]: shoulder=[%.3f, %.3f], ' ...
     'elbow=[%.3f, %.3f], wrist=[%.3f, %.3f].\n'], ...
     min(theta1_ref), max(theta1_ref), min(theta2_ref), max(theta2_ref), ...
     min(theta3_ref), max(theta3_ref));
 
+trajectoryLeadIn = 2.0;
+t = [0; trajectoryLeadIn; trajectoryLeadIn + t_ref(2:end)];
+theta1 = [theta1_ref(1); theta1_ref(1); theta1_ref(2:end)];
+theta2 = [theta2_ref(1); theta2_ref(1); theta2_ref(2:end)];
+theta3 = [theta3_ref(1); theta3_ref(1); theta3_ref(2:end)];
+fprintf(['Holding the initial circle pose for %.2f s before tracking; ' ...
+    'tracking RMS excludes this prepositioning interval.\n'], ...
+    trajectoryLeadIn);
 setup_trajectory_controller;
+t = t_ref;
+theta1 = theta1_ref;
+theta2 = theta2_ref;
+theta3 = theta3_ref;
 fprintf('Reference: %d samples, t=[%.3f, %.3f] s, x=[%.4f, %.4f] m, y=[%.4f, %.4f] m.\n', ...
     numel(t_ref), t_ref(1), t_ref(end), min(x_ref), max(x_ref), ...
     min(y_ref), max(y_ref));
 simulationOutput = sim(model, 'ReturnWorkspaceOutputs', 'on');
+circleStartTime = trajectoryLeadIn + t_ref(1);
+circleEndTime = trajectoryLeadIn + t_ref(end);
 activationNames = {'u_MEE_shoulder', 'u_MEF_shoulder', ...
     'u_MEE_elbow', 'u_MEF_elbow', 'u_MEE_wrist', 'u_MEF_wrist'};
 activationStats = zeros(numel(activationNames), 5);
@@ -40,11 +72,19 @@ for k = 1:numel(activationNames)
     activationValues = activation.Data(:);
     activationTimes{k} = activation.Time(:);
     activationValuesByMuscle{k} = activationValues;
-    activationStats(k, :) = [min(activationValues), max(activationValues), ...
-        mean(activationValues), 100 * mean(activationValues <= 1e-3), ...
-        100 * mean(activationValues >= 1 - 1e-3)];
+    circleSamples = activationTimes{k} >= circleStartTime & ...
+        activationTimes{k} <= circleEndTime;
+    if nnz(circleSamples) < 2
+        error('plot_trajectory_tracking:InsufficientActivationSamples', ...
+            'Activation log %s has too few samples during the circle.', ...
+            activationNames{k});
+    end
+    circleActivation = activationValues(circleSamples);
+    activationStats(k, :) = [min(circleActivation), max(circleActivation), ...
+        mean(circleActivation), 100 * mean(circleActivation <= 1e-3), ...
+        100 * mean(circleActivation >= 1 - 1e-3)];
 end
-fprintf('Muscle activation mean [min,max], lower/upper limit occupancy:\n');
+fprintf('Muscle activation during circle: mean [min,max], lower/upper limit occupancy:\n');
 jointNames = {'shoulder', 'elbow', 'wrist'};
 for k = 1:numel(jointNames)
     meeStats = activationStats(2 * k - 1, :);
@@ -56,6 +96,74 @@ for k = 1:numel(jointNames)
         mefStats(2), mefStats(4), mefStats(5));
 end
 
+muscleLengthNames = {'lCE_MEE_shoulder', 'lCE_MEF_shoulder', ...
+    'lCE_MEE_elbow', 'lCE_MEF_elbow', ...
+    'lCE_MEE_wrist', 'lCE_MEF_wrist'};
+muscleTargetNames = {'lambdaRef_MEE_shoulder', 'lambdaRef_MEF_shoulder', ...
+    'lambdaRef_MEE_elbow', 'lambdaRef_MEF_elbow', ...
+    'lambdaRef_MEE_wrist', 'lambdaRef_MEF_wrist'};
+fprintf('Muscle CE length vs target during circle [m] (start actual/target, RMS/max error):\n');
+for k = 1:numel(muscleLengthNames)
+    measured = simulationOutput.get(muscleLengthNames{k});
+    target = simulationOutput.get(muscleTargetNames{k});
+    measuredTime = measured.Time(:);
+    measuredLength = measured.Data(:);
+    circleSamples = measuredTime >= circleStartTime & ...
+        measuredTime <= circleEndTime;
+    circleTime = measuredTime(circleSamples);
+    circleLength = measuredLength(circleSamples);
+    targetLength = interp1(target.Time(:), target.Data(:), circleTime, 'linear');
+    if numel(circleTime) < 2 || ...
+            any(~isfinite([circleTime; circleLength; targetLength]))
+        error('plot_trajectory_tracking:InvalidMuscleLengthLog', ...
+            'Muscle length or target log %s is invalid during the circle.', ...
+            muscleLengthNames{k});
+    end
+    lengthError = circleLength - targetLength;
+    measuredAtStart = interp1(measuredTime, measuredLength, ...
+        circleStartTime, 'linear');
+    targetAtStart = interp1(target.Time(:), target.Data(:), ...
+        circleStartTime, 'linear');
+    fprintf('  %-20s %.4f/%.4f, %.4f/%.4f m\n', ...
+        muscleLengthNames{k}, measuredAtStart, targetAtStart, ...
+        sqrt(mean(lengthError.^2)), max(abs(lengthError)));
+end
+
+elbowTorqueNames = {'tau_MEF_elbow', 'tau_MEE_elbow', 'tauNet_elbow'};
+elbowTorqueTimes = cell(size(elbowTorqueNames));
+elbowTorqueValues = cell(size(elbowTorqueNames));
+fprintf('Elbow muscle torque during circle [Nm] (mean [min,max]):\n');
+for k = 1:numel(elbowTorqueNames)
+    torque = simulationOutput.get(elbowTorqueNames{k});
+    elbowTorqueTimes{k} = torque.Time(:);
+    elbowTorqueValues{k} = torque.Data(:);
+    circleSamples = elbowTorqueTimes{k} >= circleStartTime & ...
+        elbowTorqueTimes{k} <= circleEndTime;
+    circleTorque = elbowTorqueValues{k}(circleSamples);
+    if numel(circleTorque) < 2 || any(~isfinite(circleTorque))
+        error('plot_trajectory_tracking:InvalidElbowTorqueLog', ...
+            'Torque log %s is invalid during the circle.', ...
+            elbowTorqueNames{k});
+    end
+    fprintf('  %-15s %.3f [%.3f, %.3f]\n', elbowTorqueNames{k}, ...
+        mean(circleTorque), min(circleTorque), max(circleTorque));
+end
+elbowVelocity = simulationOutput.get('qdot_elbow');
+elbowVelocityTime = elbowVelocity.Time(:);
+elbowVelocityValues = elbowVelocity.Data(:);
+circleVelocitySamples = elbowVelocityTime >= circleStartTime & ...
+    elbowVelocityTime <= circleEndTime;
+circleElbowVelocity = elbowVelocityValues(circleVelocitySamples);
+if numel(circleElbowVelocity) < 2 || any(~isfinite(circleElbowVelocity))
+    error('plot_trajectory_tracking:InvalidElbowVelocityLog', ...
+        'Elbow angular-velocity log is invalid during the circle.');
+end
+fprintf(['Elbow angular velocity during circle [rad/s]: ' ...
+    'mean %.3f, RMS %.3f, range [%.3f, %.3f].\n'], ...
+    mean(circleElbowVelocity), ...
+    sqrt(mean(circleElbowVelocity.^2)), ...
+    min(circleElbowVelocity), max(circleElbowVelocity));
+
 shoulder = simulationOutput.q1;
 elbow = simulationOutput.q2;
 wrist = simulationOutput.qWrist;
@@ -63,10 +171,11 @@ t_shoulder = shoulder.Time(:);
 t_elbow = elbow.Time(:);
 t_wrist = wrist.Time(:);
 
-startTime = max([t_ref(1), t_shoulder(1), t_elbow(1), t_wrist(1)]);
-endTime = min([t_ref(end), t_shoulder(end), t_elbow(end), t_wrist(end)]);
+startTime = max([circleStartTime, t_shoulder(1), t_elbow(1), t_wrist(1)]);
+endTime = min([circleEndTime, t_shoulder(end), t_elbow(end), t_wrist(end)]);
 validSamples = t_shoulder >= startTime & t_shoulder <= endTime;
-t_sim = t_shoulder(validSamples);
+t_sim_absolute = t_shoulder(validSamples);
+t_sim = t_sim_absolute - trajectoryLeadIn;
 if numel(t_sim) < 2
     error('plot_trajectory_tracking:InsufficientOverlap', ...
         'Simulation and reference must overlap for at least two samples.');
@@ -74,8 +183,8 @@ end
 
 theta1_sim = shoulder.Data(validSamples);
 theta1_sim = theta1_sim(:);
-theta2_sim = interp1(t_elbow, elbow.Data(:), t_sim, 'linear');
-theta3_sim = interp1(t_wrist, wrist.Data(:), t_sim, 'linear');
+theta2_sim = interp1(t_elbow, elbow.Data(:), t_sim_absolute, 'linear');
+theta3_sim = interp1(t_wrist, wrist.Data(:), t_sim_absolute, 'linear');
 theta1_ref_sim = interp1(t_ref, theta1_ref, t_sim, 'linear');
 theta2_ref_sim = interp1(t_ref, theta2_ref, t_sim, 'linear');
 theta3_ref_sim = interp1(t_ref, theta3_ref, t_sim, 'linear');
@@ -95,11 +204,20 @@ fprintf(['Joint-angle RMS errors [deg]: shoulder %.3f, elbow %.3f, ' ...
     rad2deg(sqrt(mean((theta1_sim - theta1_ref_sim).^2))), ...
     rad2deg(sqrt(mean((theta2_sim - theta2_ref_sim).^2))), ...
     rad2deg(sqrt(mean((theta3_sim - theta3_ref_sim).^2))));
+startupShoulder = interp1(t_shoulder, shoulder.Data(:), 0, 'linear');
+startupElbow = interp1(t_elbow, elbow.Data(:), 0, 'linear');
+startupWrist = interp1(t_wrist, wrist.Data(:), 0, 'linear');
+fprintf(['Simulation-start mismatch [deg]: shoulder %.2f, elbow %.2f, ' ...
+    'wrist %.2f.\n'], ...
+    rad2deg(startupShoulder - theta1_ref(1)), ...
+    rad2deg(startupElbow - theta2_ref(1)), ...
+    rad2deg(startupWrist - theta3_ref(1)));
+fprintf(['Circle-start mismatch after prepositioning [deg]: ' ...
+    'shoulder %.2f, elbow %.2f, wrist %.2f.\n'], ...
+    rad2deg(theta1_sim(1) - theta1_ref_sim(1)), ...
+    rad2deg(theta2_sim(1) - theta2_ref_sim(1)), ...
+    rad2deg(theta3_sim(1) - theta3_ref_sim(1)));
 
-% Forward kinematics using the model's upper-arm, forearm, and hand lengths.
-L1 = 0.335;
-L2 = 0.263;
-L3 = 0.18;
 handAngle = theta1_sim + theta2_sim + theta3_sim;
 x_sim = L1 .* sin(theta1_sim) + ...
     L2 .* sin(theta1_sim + theta2_sim) + ...
@@ -154,7 +272,7 @@ for k = 1:numel(phaseIndices)
 end
 fprintf('MEE/MEF activation at those checkpoints (shoulder, elbow, wrist):\n');
 for k = 1:numel(phaseIndices)
-    sampleTime = t_sim(phaseIndices(k));
+    sampleTime = t_sim_absolute(phaseIndices(k));
     phaseActivation = zeros(1, numel(activationNames));
     for j = 1:numel(activationNames)
         [~, activationIndex] = min(abs(activationTimes{j} - sampleTime));
@@ -165,6 +283,51 @@ for k = 1:numel(phaseIndices)
         phasePercent(k), phaseActivation(1), phaseActivation(2), ...
         phaseActivation(3), phaseActivation(4), phaseActivation(5), ...
         phaseActivation(6));
+end
+
+traceInterval = 0.1;
+traceTimes = 0:traceInterval:t_sim(end);
+if traceTimes(end) < t_sim(end)
+    traceTimes = [traceTimes, t_sim(end)];
+end
+fprintf(['Detailed cycle trace: t xRef yRef xSim ySim posErr | ' ...
+    'shoulder ref/sim/error deg | elbow ref/sim/error deg | ' ...
+    'shoulder MEE/MEF | elbow MEE/MEF\n']);
+for k = 1:numel(traceTimes)
+    [~, sampleIndex] = min(abs(t_sim - traceTimes(k)));
+    sampleTime = t_sim_absolute(sampleIndex);
+    activationAtTime = zeros(1, numel(activationNames));
+    for j = 1:numel(activationNames)
+        [~, activationIndex] = min(abs(activationTimes{j} - sampleTime));
+        activationAtTime(j) = activationValuesByMuscle{j}(activationIndex);
+    end
+    fprintf(['%4.2f %+.3f %+.3f %+.3f %+.3f %.3f | ' ...
+        '%6.1f/%6.1f/%+6.1f | %6.1f/%6.1f/%+6.1f | ' ...
+        '%.2f/%.2f | %.2f/%.2f\n'], ...
+        t_sim(sampleIndex), x_ref_sim(sampleIndex), y_ref_sim(sampleIndex), ...
+        x_sim(sampleIndex), y_sim(sampleIndex), positionError(sampleIndex), ...
+        rad2deg(theta1_ref_sim(sampleIndex)), ...
+        rad2deg(theta1_sim(sampleIndex)), ...
+        rad2deg(theta1_sim(sampleIndex) - theta1_ref_sim(sampleIndex)), ...
+        rad2deg(theta2_ref_sim(sampleIndex)), ...
+        rad2deg(theta2_sim(sampleIndex)), ...
+        rad2deg(theta2_sim(sampleIndex) - theta2_ref_sim(sampleIndex)), ...
+        activationAtTime(1), activationAtTime(2), ...
+        activationAtTime(3), activationAtTime(4));
+end
+fprintf('Elbow torque and velocity trace: t MEF MEE net [Nm] qdot [rad/s]\n');
+for k = 1:numel(traceTimes)
+    [~, sampleIndex] = min(abs(t_sim - traceTimes(k)));
+    sampleTime = t_sim_absolute(sampleIndex);
+    torqueAtTime = zeros(1, numel(elbowTorqueNames));
+    for j = 1:numel(elbowTorqueNames)
+        [~, torqueIndex] = min(abs(elbowTorqueTimes{j} - sampleTime));
+        torqueAtTime(j) = elbowTorqueValues{j}(torqueIndex);
+    end
+    [~, velocityIndex] = min(abs(elbowVelocityTime - sampleTime));
+    fprintf('%4.2f %+.3f %+.3f %+.3f %+.4f\n', ...
+        t_sim(sampleIndex), torqueAtTime(1), torqueAtTime(2), ...
+        torqueAtTime(3), elbowVelocityValues(velocityIndex));
 end
 
 figure('Name', 'Fingertip trajectory tracking');
