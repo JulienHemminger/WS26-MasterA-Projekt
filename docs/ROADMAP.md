@@ -51,7 +51,7 @@ Hill-type muscle models consist of contractile elements (CE), series elastic ele
 * **Modify / Create Script**: src/control/compute\_static\_muscle\_equilibrium.m
 * Given target joint angles, calculate required joint torques $(\mathbf{\tau}$), set up static equilibrium equations taking moment arms into account 3, 20, and solve for feedforward stimuli $(u_{open}$) for monoarticular (MEE, MEF, BRA, BRD, DELT1-3, TRIlat, TRImed) and biarticular (BEF, BEE, BIClong, BICshort, TRIlong) muscles 3, 9.
 * **Create Test Script**: tests/test\_static\_holding.m
-* Load parameters via init.m.txt 1, 9.
+* Load parameters via init.m 1, 9.
 * Run Simulink model TwoSegmentArm\_Musclesr2020a for 3 seconds in a fixed pose 1.
 * Calculate steady-state joint angle drift: $(E_{drift} = |\theta_{actual}(t=3s) - \theta_{target}|$).
 * Plot joint angles $(\theta(t)$) and muscle activation states over time to confirm stability.
@@ -60,12 +60,12 @@ Hill-type muscle models consist of contractile elements (CE), series elastic ele
 
 * **Goal**: Adjust baseline antagonist co-contraction to prevent joint collapse while avoiding excess muscle fatigue or stiffness 17, 18, 21.
 * **Muscle Control Feature**:
-* Introduce a co-contraction command scalar $(\gamma \in 5$) in controller\_settings.m.txt that increases baseline $(u_{open}$) simultaneously for agonist-antagonist pairs (e.g., MEE flexor + MEF extensor) 10, 11, 17, 18.
+* Introduce a co-contraction command scalar $(\gamma \in 5$) in controller\_settings.m that increases baseline $(u_{open}$) simultaneously for agonist-antagonist pairs (e.g., MEE flexor + MEF extensor) 10, 11, 17, 18.
 * **Code / Script Implementation**:
-* **Modify Script**: controller\_settings.m.txt
+* **Modify Script**: controller\_settings.m
 * Define co-contraction levels for flexor/extensor groups across shoulder, elbow, and wrist 10, 11.
 * **Create Test Script**: tests/test\_joint\_stiffness.m
-* Apply a brief external torque perturbation using perturbation\_control.m.txt 9.
+* Apply a brief external torque perturbation using perturbation\_control.m 9.
 * Measure joint deflection and return time to equilibrium for different values of $(\gamma$). Plot deflection amplitude vs. co-contraction level.
 
 ### Stage 2: Progressive Joint-DOF Controller Tuning (Roadmap 2 Core)
@@ -80,7 +80,7 @@ Progressively activate joints, moving from 1 DOF to 3 DOF 3. At each level, tune
 * Activate shoulder monoarticular muscles (DELT1, DELT2, DELT3) 9.
 * Implement stretch reflex feedback control: $(u_{closed} = k_{DELT} \cdot \max(0, \lambda_{DELT} - l_{MTC})$) combined with feedforward signal $(u_{open}$) 10, 11.
 * **Code / Script Implementation**:
-* **Modify Script**: controller\_settings.m.txt
+* **Modify Script**: controller\_settings.m
 * Set modes for shoulder muscles: mode\_DELT = 3 (Feedforward + Feedback) 10, 11.
 * **Create Test Script**: tests/test\_step\_response\_1DOF.m
 * Execute step command in target shoulder angle (e.g., $(20^\circ \rightarrow 45^\circ$)).
@@ -105,8 +105,8 @@ Progressively activate joints, moving from 1 DOF to 3 DOF 3. At each level, tune
 
 * **Goal**: Simultaneously control all 3 joints ($(\theta_s, \theta_e, \theta_w$)) to position the full arm 2, 3.
 * **Muscle Control Feature**:
-* Unlock wrist joint and activate wrist muscle parameters (init\_muscle\_BEE.m.txt, init\_muscle\_BEF.m.txt) 9, 13.
-* Finalize global stretch reflex gain matrix and feedforward control logic across all 13 muscle sets initialized in init.m.txt 9.
+* Unlock wrist joint and activate wrist muscle parameters (init\_muscle\_BEE.m, init\_muscle\_BEF.m) 9, 13.
+* Finalize global stretch reflex gain matrix and feedforward control logic across all 13 muscle sets initialized in init.m 9.
 * **Code / Script Implementation**:
 * **Create Test Script**: tests/test\_step\_response\_3DOF.m
 * Perform multi-joint step posture changes.
