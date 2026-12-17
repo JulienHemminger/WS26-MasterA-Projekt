@@ -15,5 +15,10 @@ init_muscle_DELT2;
 init_muscle_DELT3;
 %% Controller initialization
 controller_settings;
+model_name = bdroot;
+if isempty(model_name)
+    error('Open the Simulink arm model before running init.m.');
+end
+configure_sinusoidal_controller(model_name, controller_period_min, controller_period_max);
 %% Peturbation settings
 perturbation_control;
