@@ -25,7 +25,6 @@ Before driving muscles with stimulation signals, you must establish exact mathem
 * **Create Verification Script**: tests/test\_forward\_kinematics.m
 * Input test joint angle vectors (e.g., $(0^\circ, 90^\circ, 0^\circ$)).
 
-
 #### Substep 0.2: Inverse Kinematics (IK) & Workspace Boundary Solver
 
 * **Goal**: Determine target joint angles $((\theta_{s,des}, \theta_{e,des}, \theta_{w,des})$) given a target Cartesian point $((X, Y, Z)$) for the fingertip 2.
@@ -180,5 +179,4 @@ Once point-to-point motion is validated, extend the controller to continuous geo
 * Compute total trajectory execution metrics: Total Path Length, Mean 3D Contouring Error, Maximum Deviation, and Cumulative Muscle Effort:
 * $\text{Effort} = \int_{0}^{T} \sum_{i=1}^{M} STIM_i(t)^2 \\, dt$
 * Plot full 3D animated trajectory trace of the arm and fingertip alongside target waypoints.
-
 
