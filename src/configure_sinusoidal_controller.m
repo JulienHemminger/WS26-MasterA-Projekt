@@ -20,28 +20,36 @@ channel_sines = {};
 
 constant_blocks = find_system(model_name, 'LookUnderMasks', 'all', ...
     'FollowLinks', 'on', 'BlockType', 'Constant');
+mode_blocks = {};
+for i = 1:numel(constant_blocks)
+    block = constant_blocks{i};
+    variable = strtrim(get_param(block, 'Value'));
+    if ~isempty(regexp(variable, '^mode_[A-Za-z0-9_]+$', 'once'))
+        mode_blocks{end + 1} = block;
+    end
+end
+
 for i = 1:numel(constant_blocks)
     block = constant_blocks{i};
     variable = strtrim(get_param(block, 'Value'));
     if isempty(regexp(variable, '^u_open_[A-Za-z0-9_]+$', 'once'))
         continue;
     end
+    variable = canonicalize_input(block, variable, mode_blocks);
     [channel_parents, channel_variables, channel_constants, channel_sines] = ...
         add_channel_block(channel_parents, channel_variables, channel_constants, ...
         channel_sines, get_param(block, 'Parent'), variable, block, true);
 end
 
 sine_blocks = find_system(model_name, 'LookUnderMasks', 'all', ...
-    'FollowLinks', 'on', 'BlockType', 'Sine');
+    'FollowLinks', 'on', 'BlockType', 'Sin');
 for i = 1:numel(sine_blocks)
     block = sine_blocks{i};
-    variable = get_param(block, 'UserData');
-    if ~ischar(variable) || isempty(regexp(variable, '^u_open_[A-Za-z0-9_]+$', 'once'))
-        variable = get_param(block, 'Name');
-    end
+    variable = get_param(block, 'Name');
     if isempty(regexp(variable, '^u_open_[A-Za-z0-9_]+$', 'once'))
         continue;
     end
+    variable = canonicalize_input(block, variable, mode_blocks);
     [channel_parents, channel_variables, channel_constants, channel_sines] = ...
         add_channel_block(channel_parents, channel_variables, channel_constants, ...
         channel_sines, get_param(block, 'Parent'), variable, block, false);
@@ -75,15 +83,13 @@ for i = 1:numel(channel_parents)
         end
         for k = 1:numel(new_blocks)
             set_param(new_blocks{k}, 'Amplitude', '0.5', 'Bias', '0.5', ...
-                'Frequency', num2str(frequency, 17), 'Phase', num2str(phase, 17), ...
-                'UserData', channel_variables{i}, 'UserDataPersistent', 'on');
+                'Frequency', num2str(frequency, 17), 'Phase', num2str(phase, 17));
         end
     end
 
     for j = 1:numel(channel_sines{i})
         set_param(channel_sines{i}{j}, 'Amplitude', '0.5', 'Bias', '0.5', ...
-            'Frequency', num2str(frequency, 17), 'Phase', num2str(phase, 17), ...
-            'UserData', channel_variables{i}, 'UserDataPersistent', 'on');
+            'Frequency', num2str(frequency, 17), 'Phase', num2str(phase, 17));
     end
 
     fprintf('%s (%s): period %.3f s, phase %.3f rad\n', ...
@@ -106,5 +112,30 @@ if is_constant
     constants{index}{end + 1} = block;
 else
     sines{index}{end + 1} = block;
+end
+end
+
+function variable = canonicalize_input(block, variable, mode_blocks)
+parent = get_param(block, 'Parent');
+mode_variables = {};
+for i = 1:numel(mode_blocks)
+    mode_block = mode_blocks{i};
+    if strcmp(get_param(mode_block, 'Parent'), parent)
+        mode_variables{end + 1} = strtrim(get_param(mode_block, 'Value'));
+    end
+end
+
+mode_variable = ['mode_' variable(length('u_open_') + 1:end)];
+if any(strcmp(mode_variables, mode_variable))
+    return;
+end
+
+base_variable = regexprep(variable, '\d+$', '');
+base_mode = ['mode_' base_variable(length('u_open_') + 1:end)];
+if any(strcmp(mode_variables, base_mode))
+    variable = base_variable;
+else
+    error('No matching mode Constant block was found for muscle input "%s" in "%s".', ...
+        variable, parent);
 end
 end

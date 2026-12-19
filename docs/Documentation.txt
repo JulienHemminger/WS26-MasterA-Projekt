@@ -7,7 +7,8 @@ I	0.0014
 Controller
 Run init.m with the arm model open. The initialization discovers controller
 Constant blocks whose values use the u_open_* naming convention and replaces
-them with independent Sine Wave sources. Each source spans activation 0 to 1;
+them with Sine Wave sources. On subsequent runs it rediscovers and reconfigures
+those existing Sine Wave blocks. Each muscle input spans activation 0 to 1;
 its phase and period (default 2 to 6 seconds) are randomized at initialization.
 The discovered controller is switched to feedforward-only mode so feedback
 does not offset the excitation. The source blocks are changed in the open
