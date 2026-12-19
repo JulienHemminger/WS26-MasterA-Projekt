@@ -1,3 +1,0 @@
-* see fingertip range: let it trace as much of the space as possible. might also show any remaining errors in muscle configuration, etc
-
-* move fingertip on any polygonal chain (e.g. triangle, rectangle, pentagon, octagon, and when e.g. doing a 100-gon it basically looks like a circle)

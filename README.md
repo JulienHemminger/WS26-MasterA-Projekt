@@ -49,11 +49,27 @@ Was müsste man tun, damit es biologisch realistisch wird?**
 
 * lenghts of upper/lower arm and hand+fingers are realistic
 
-
-
 see PLAN.md in commit "validify bone/joint/DOF configuration" in "julien-dev-selfmade".
 
 * our arm is fixed in z-plane (only movement & rotations in this plane)
 * a real human standing in front of a blackboard doesnt move like this. movements are mostly 2d but theres also a bit of mov\&rot in 3d (we sorta ignore this)
 * our basic 2d "arm" is obviously not equivalent to a real human arm (3d, different joints, way more muscles, etc).
+
+
+
+
+
+## Documentation
+
+Parameter
+
+Hand+Finger
+
+Length 0.18
+
+d 0.09
+
+Mass 0.5
+
+I 0.0014
 
