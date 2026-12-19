@@ -1,31 +1,20 @@
-## Validify Muscle Configuration
+## Validify Muscle Config: DONE
 
-* arm never goes out of z-plane
+arm never goes out of z-plane. is much simpler (less redundancy, less muscles..), we dont need full 3D it for drawing on wall/white\_board
 
-  * much simpler (less redundancy, less muscles..), we dont need full 3D it for drawing on wall/white\_board
-* elbow joint has rotation limits (only fold, not overextend)
 
-##### create random actuation controllers: DONE - to see DOFs, range, etc
 
-##### validify bone/joint/DOF configuration: DONE - fuck it just use our existing matlab model. nobody cares.
+elbow joint has rotation limits (only fold, not overextend)
 
-* no real-life connection: NO?
-* real life human board drawing connection:&#x20;
+##### create random actuation controllers: DONE
 
-  * haben wir linker/rechter arm? idk flip view? its symm rn
-* MODI (3modi.mp4)
+to see DOFs, range, etc
 
-  * modi 1
+##### validify bone/joint/DOF configuration: DONE
 
-    * is close to model: ?/10
-    * Pro: most similar to arm in z-plane
-    * Con: restricted movement by torso, wall, head collissions
-  * modi 2
+fuck it just use our existing matlab model. nobody cares.
 
-    * is close to model: ?/10
-  * modi  3: NO, so schreibt keiner auf ne tafel
 
-    * is close to model: ?/10
 
 ## Do ROADMAP.md: make model draw polypaths
 
@@ -33,8 +22,5 @@
 
 note:
 
-* do i move torso back (behind arm)
-* how do we imagine this? is arm in front of torso?
-
-- saw that e.g. upper arm can go in front of torso. so angle limits might need adjusting
+* do i move torso back (behind arm) - i just visual
 
