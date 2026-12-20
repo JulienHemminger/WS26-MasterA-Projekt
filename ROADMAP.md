@@ -15,7 +15,7 @@ Only muscles that actuate the shoulder joint are controlled. The elbow and wrist
 
 * **Description:** Make the elbow's y-position reach a target Y position ($(Y = Y_{target}$)). The x coordinate of the elbow is free to do whatever. Every time the simulation is run, a new $(Y_{target}$) is randomly generated in the reachable range ($(Y_{target} \in [0.0\text{ m}, 0.31\text{ m}]$)).
 * **Muscle Control Feature:**
-  * Actuate shoulder muscles (`DELT1-3`).
+  * Actuate shoulder muscles.
 * **Testing & Error Script:**
   * **Script:** `tests/test_elbow_y.m`
   * Plot $(\text{error}(t) = |Y_{elbow}(t) - Y_{target}|$) over time.
@@ -24,7 +24,7 @@ Only muscles that actuate the shoulder joint are controlled. The elbow and wrist
 
 * **Description:** Make the elbow reach target X and Y positions ($(X = X_{target}, Y = Y_{target}$)). Every time the simulation is run, a new 2D target point $((X_{target}, Y_{target})$) is randomly generated on the reachable circle ($(X^2 + Y^2 = 0.31^2\text{ m}^2$)).
 * **Muscle Control Feature:**
-  * Actuate shoulder muscles (`DELT1-3`).
+  * Actuate shoulder muscles.
 * **Testing & Error Script:**
   * **Script:** `tests/test_elbow_xy.m`
   * Plot $(\text{error}(t) = \sqrt{(X_{elbow}(t) - X_{target})^2 + (Y_{elbow}(t) - Y_{target})^2}$) over time.
@@ -39,7 +39,7 @@ Muscles that actuate both the shoulder and elbow joints are controlled. The wris
 
 * **Description:** Make the wrist's x-position reach a target X position ($(X = X_{target}$)). The y coordinate of the wrist is free to do whatever. Every time the simulation is run, a new $(X_{target}$) is randomly generated in the reachable range ($(X_{target} \in [-0.58\text{ m}, 0.58\text{ m}]$)).
 * **Muscle Control Feature:**
-  * Actuate shoulder muscles (`DELT1-3`), elbow monoarticulars (`BRA`, `BRD`, `MEE`, `MEF`, `TRIlat`, `TRImed`), and biarticular muscles (`BIClong`, `BICshort`, `TRIlong`).
+  * Actuate shoulder muscles, elbow monoarticulars, and biarticular muscles.
 * **Testing & Error Script:**
   * **Script:** `tests/test_wrist_x.m`
   * Plot $(\text{error}(t) = |X_{wrist}(t) - X_{target}|$) over time.
@@ -48,7 +48,7 @@ Muscles that actuate both the shoulder and elbow joints are controlled. The wris
 
 * **Description:** Make the wrist's y-position reach a target Y position ($(Y = Y_{target}$)). The x coordinate of the wrist is free to do whatever. Every time the simulation is run, a new $(Y_{target}$) is randomly generated in the reachable range ($(Y_{target} \in [0.0\text{ m}, 0.58\text{ m}]$)).
 * **Muscle Control Feature:**
-  * Actuate shoulder muscles (`DELT1-3`), elbow monoarticulars, and biarticular muscles (`BIClong`, `BICshort`, `TRIlong`).
+  * Actuate shoulder muscles, elbow monoarticulars, and biarticular muscles.
 * **Testing & Error Script:**
   * **Script:** `tests/test_wrist_y.m`
   * Plot $(\text{error}(t) = |Y_{wrist}(t) - Y_{target}|$) over time.
@@ -57,7 +57,7 @@ Muscles that actuate both the shoulder and elbow joints are controlled. The wris
 
 * **Description:** Make the wrist reach target X and Y positions ($(X = X_{target}, Y = Y_{target}$)). Every time the simulation is run, a new 2D target point $((X_{target}, Y_{target})$) is randomly generated in the reachable range ($(0.04\text{ m} \le \sqrt{X^2 + Y^2} \le 0.58\text{ m}$)).
 * **Muscle Control Feature:**
-  * Actuate shoulder muscles (`DELT1-3`), elbow monoarticulars, and biarticular muscles (`BIClong`, `BICshort`, `TRIlong`).
+  * Actuate shoulder muscles, elbow monoarticulars, and biarticular muscles.
 * **Testing & Error Script:**
   * **Script:** `tests/test_wrist_xy.m`
   * Plot $(\text{error}(t) = \sqrt{(X_{wrist}(t) - X_{target})^2 + (Y_{wrist}(t) - Y_{target})^2}$) over time.
