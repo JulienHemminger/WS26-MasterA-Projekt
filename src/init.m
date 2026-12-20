@@ -16,9 +16,16 @@ init_muscle_DELT3;
 %% Controller initialization
 controller_settings;
 model_name = bdroot;
-if isempty(model_name)
-    error('Open the Simulink arm model before running init.m.');
+if isempty(model_name) || strcmp(model_name, 'simulink')
+    expected_model = 'TwoSegmentArm_Musclesr2020a';
+    if bdIsLoaded(expected_model)
+        model_name = expected_model;
+    else
+        error('Open the Simulink arm model before running init.m.');
+    end
 end
 configure_sinusoidal_controller(model_name, controller_period_min, controller_period_max);
+configure_elbow_x_controller(model_name, elbow_x_target_min, elbow_x_target_max, ...
+    elbow_x_arm_length, elbow_x_position_gain, elbow_x_velocity_gain);
 %% Peturbation settings
 perturbation_control;

@@ -1,6 +1,6 @@
 ## 1. Shoulder Joint Rotation (Elbow Position Control)
 
-Only muscles that actuate the shoulder joint are controlled (`DELT1`, `DELT2`, `DELT3`). The elbow and wrist joints are unconstrained and can wobble freely—their states are ignored because they do not alter the position of the elbow.
+Only muscles that actuate the shoulder joint are controlled. The elbow and wrist joints are unconstrained and can wobble freely—their states are ignored because they do not alter the position of the elbow.
 
 ### Step 1.1: Move Elbow Target X (1 Target Coordinate, 1 Free Coordinate)
 

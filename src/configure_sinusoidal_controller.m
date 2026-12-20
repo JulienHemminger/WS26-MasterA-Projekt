@@ -1,5 +1,5 @@
 function configure_sinusoidal_controller(model_name, min_period, max_period)
-% Configure an independent full-range sine wave for every u_open_* input.
+% Configure full-range sine waves that complete a cycle during the simulation.
 
 validateattributes(min_period, {'numeric'}, {'scalar', 'real', 'finite', 'positive'});
 validateattributes(max_period, {'numeric'}, {'scalar', 'real', 'finite', 'positive'});
@@ -9,6 +9,15 @@ end
 if ~bdIsLoaded(model_name)
     error('The Simulink model "%s" must be loaded before controller setup.', model_name);
 end
+start_time = str2double(get_param(model_name, 'StartTime'));
+stop_time = str2double(get_param(model_name, 'StopTime'));
+simulation_duration = stop_time - start_time;
+if isnan(start_time) || isinf(start_time) || isnan(stop_time) || ...
+        isinf(stop_time) || simulation_duration <= 0
+    error('The model must have a finite, positive simulation interval for sinusoidal control.');
+end
+max_period = min(max_period, simulation_duration);
+min_period = min(min_period, max_period);
 if ~bdIsLoaded('simulink')
     load_system('simulink');
 end
@@ -60,9 +69,10 @@ if isempty(channel_parents)
         model_name);
 end
 
-seed = mod(floor(now * 86400), 2^32 - 1);
+seed = mod(floor(now * 86400 * 1000), 2^32 - 1);
 stream = RandStream('mt19937ar', 'Seed', seed);
 for i = 1:numel(channel_parents)
+    % A period no longer than the run reaches both extrema at any phase.
     period = min_period + (max_period - min_period) * rand(stream);
     phase = 2 * pi * rand(stream);
     frequency = 2 * pi / period;
