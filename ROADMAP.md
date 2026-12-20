@@ -6,7 +6,7 @@ Only muscles that actuate the shoulder joint are controlled. The elbow and wrist
 
 * **Description:** Make the elbow's x-position reach a target X position ($(X = X_{target}$)). The y coordinate of the elbow is free to do whatever. Every time the simulation is run, a new $(X_{target}$) is randomly generated in the reachable range ($(X_{target} \in [-0.31\text{ m}, 0.31\text{ m}]$)).
 * **Muscle Control Feature:**
-  * Actuate shoulder muscles (`DELT1-3`).
+  * Actuate shoulder muscles.
 * **Testing & Error Script:**
   * **Script:** `tests/test_elbow_x.m`
   * Plot $(\text{error}(t) = |X_{elbow}(t) - X_{target}|$) over time.

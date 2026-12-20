@@ -1,5 +1,5 @@
 function configure_elbow_x_controller(model_name, target_min, target_max, ...
-        arm_length, position_gain, velocity_gain)
+        arm_length, position_gain, velocity_gain, excitation_limit)
 % Configure X-position feedback for the shoulder's existing MEE/MEF pair.
 
 validateattributes(target_min, {'numeric'}, {'scalar', 'real', 'finite'});
@@ -7,6 +7,8 @@ validateattributes(target_max, {'numeric'}, {'scalar', 'real', 'finite'});
 validateattributes(arm_length, {'numeric'}, {'scalar', 'real', 'finite', 'positive'});
 validateattributes(position_gain, {'numeric'}, {'scalar', 'real', 'finite', 'positive'});
 validateattributes(velocity_gain, {'numeric'}, {'scalar', 'real', 'finite', 'positive'});
+validateattributes(excitation_limit, {'numeric'}, ...
+    {'scalar', 'real', 'finite', 'positive', '<=', 1});
 if target_max <= target_min || max(abs([target_min, target_max])) > arm_length
     error('The target range must be increasing and within the elbow reach.');
 end
@@ -32,7 +34,7 @@ add_override_input([shoulder '/Subsystem1']);
 add_override_input([shoulder '/Subsystem2']);
 replace_open_input([shoulder '/Subsystem1'], 'MEF');
 replace_open_input([shoulder '/Subsystem2'], 'MEE');
-configure_feedback_blocks(shoulder, position_gain, velocity_gain);
+configure_feedback_blocks(shoulder, position_gain, velocity_gain, excitation_limit);
 end
 
 function add_override_input(controller)
@@ -84,13 +86,15 @@ if ~found_source && isempty(find_system(controller, 'SearchDepth', 1, ...
 end
 end
 
-function configure_feedback_blocks(shoulder, position_gain, velocity_gain)
+function configure_feedback_blocks(shoulder, position_gain, velocity_gain, excitation_limit)
 required_blocks = {'ElbowXTarget', 'ElbowXError', 'PositionFeedback', ...
     'VelocityDamping', 'ShoulderEffort', 'LimitShoulderEffort', ...
-    'MEFActivationGain', 'MEFActivationBias', 'MEEActivationGain', ...
-    'MEEActivationBias'};
+    'MEFActivationGain', 'MEFExcitationLimit', 'MEEActivationGain', ...
+    'MEEExcitationLimit'};
 legacy_blocks = {'ElbowXIntegralGain', 'ElbowXIntegrator', 'XToAngleRatio', ...
-    'ReachableXLimit', 'TargetShoulderAngle', 'ShoulderAngleError'};
+    'ReachableXLimit', 'TargetShoulderAngle', 'ShoulderAngleError', ...
+    'MEFActivationBias', 'MEEActivationBias', 'MEFActivationLimit', ...
+    'MEEActivationLimit'};
 complete = true;
 for i = 1:numel(required_blocks)
     if isempty(find_system(shoulder, 'SearchDepth', 1, ...
@@ -115,52 +119,86 @@ if ~complete
             delete_block(paths{j});
         end
     end
-    add_feedback_blocks(shoulder, position_gain, velocity_gain);
+    add_feedback_blocks(shoulder, position_gain, velocity_gain, excitation_limit);
 else
     set_param([shoulder '/PositionFeedback'], ...
-        'Gain', num2str(-position_gain, 17));
+        'Gain', num2str(position_gain, 17));
     set_param([shoulder '/VelocityDamping'], ...
-        'Gain', num2str(-velocity_gain, 17));
+        'Gain', num2str(velocity_gain, 17));
     set_param([shoulder '/ShoulderEffort'], 'Inputs', '++');
+    set_param([shoulder '/LimitShoulderEffort'], ...
+        'UpperLimit', num2str(excitation_limit, 17), ...
+        'LowerLimit', num2str(-excitation_limit, 17));
+    set_param([shoulder '/MEFActivationGain'], 'Gain', '-1');
+    set_param([shoulder '/MEEActivationGain'], 'Gain', '1');
+    set_param([shoulder '/MEFExcitationLimit'], ...
+        'UpperLimit', num2str(excitation_limit, 17), 'LowerLimit', '0');
+    set_param([shoulder '/MEEExcitationLimit'], ...
+        'UpperLimit', num2str(excitation_limit, 17), 'LowerLimit', '0');
 end
-connect_override(shoulder, 'MEFActivationBias', 'Subsystem1');
-connect_override(shoulder, 'MEEActivationBias', 'Subsystem2');
+connect_feedback_blocks(shoulder);
+connect_override(shoulder, 'MEFExcitationLimit', 'Subsystem1');
+connect_override(shoulder, 'MEEExcitationLimit', 'Subsystem2');
 end
 
-function add_feedback_blocks(shoulder, position_gain, velocity_gain)
+function add_feedback_blocks(shoulder, position_gain, velocity_gain, excitation_limit)
 add_block('simulink/Sources/Constant', [shoulder '/ElbowXTarget'], ...
     'Value', 'elbow_x_target', 'Position', [30, 25, 115, 55]);
 add_block('simulink/Math Operations/Sum', [shoulder '/ElbowXError'], ...
     'Inputs', '+-', 'Position', [155, 25, 175, 75]);
 add_block('simulink/Math Operations/Gain', [shoulder '/PositionFeedback'], ...
-    'Gain', num2str(-position_gain, 17), 'Position', [215, 25, 285, 55]);
+    'Gain', num2str(position_gain, 17), 'Position', [215, 25, 285, 55]);
 add_block('simulink/Math Operations/Gain', [shoulder '/VelocityDamping'], ...
-    'Gain', num2str(-velocity_gain, 17), 'Position', [215, 95, 285, 125]);
+    'Gain', num2str(velocity_gain, 17), 'Position', [215, 95, 285, 125]);
 add_block('simulink/Math Operations/Sum', [shoulder '/ShoulderEffort'], ...
     'Inputs', '++', 'Position', [335, 45, 355, 105]);
 add_block('simulink/Discontinuities/Saturation', [shoulder '/LimitShoulderEffort'], ...
-    'UpperLimit', '1', 'LowerLimit', '-1', 'Position', [405, 55, 435, 95]);
+    'UpperLimit', num2str(excitation_limit, 17), ...
+    'LowerLimit', num2str(-excitation_limit, 17), 'Position', [405, 55, 435, 95]);
+% Positive effort recruits MEE, producing negative shoulder torque and positive X motion.
 add_block('simulink/Math Operations/Gain', [shoulder '/MEFActivationGain'], ...
-    'Gain', '-0.5', 'Position', [485, 25, 550, 55]);
-add_block('simulink/Math Operations/Bias', [shoulder '/MEFActivationBias'], ...
-    'Bias', '0.5', 'Position', [585, 25, 650, 55]);
+    'Gain', '-1', 'Position', [485, 25, 550, 55]);
+add_block('simulink/Discontinuities/Saturation', [shoulder '/MEFExcitationLimit'], ...
+    'UpperLimit', num2str(excitation_limit, 17), ...
+    'LowerLimit', '0', 'Position', [585, 25, 615, 55]);
 add_block('simulink/Math Operations/Gain', [shoulder '/MEEActivationGain'], ...
-    'Gain', '0.5', 'Position', [485, 125, 550, 155]);
-add_block('simulink/Math Operations/Bias', [shoulder '/MEEActivationBias'], ...
-    'Bias', '0.5', 'Position', [585, 125, 650, 155]);
+    'Gain', '1', 'Position', [485, 125, 550, 155]);
+add_block('simulink/Discontinuities/Saturation', [shoulder '/MEEExcitationLimit'], ...
+    'UpperLimit', num2str(excitation_limit, 17), ...
+    'LowerLimit', '0', 'Position', [585, 125, 615, 155]);
+end
 
-add_line(shoulder, 'ElbowXTarget/1', 'ElbowXError/1', 'autorouting', 'on');
-add_line(shoulder, 'elbow_x_global/1', 'ElbowXError/2', 'autorouting', 'on');
-add_line(shoulder, 'ElbowXError/1', 'PositionFeedback/1', 'autorouting', 'on');
-add_line(shoulder, 'PositionFeedback/1', 'ShoulderEffort/1', 'autorouting', 'on');
-add_line(shoulder, 'qdot2/1', 'VelocityDamping/1', 'autorouting', 'on');
-add_line(shoulder, 'VelocityDamping/1', 'ShoulderEffort/2', 'autorouting', 'on');
-add_line(shoulder, 'ShoulderEffort/1', 'LimitShoulderEffort/1', 'autorouting', 'on');
-add_line(shoulder, 'LimitShoulderEffort/1', 'MEFActivationGain/1', 'autorouting', 'on');
-add_line(shoulder, 'LimitShoulderEffort/1', 'MEEActivationGain/1', 'autorouting', 'on');
-add_line(shoulder, 'MEFActivationGain/1', 'MEFActivationBias/1', 'autorouting', 'on');
-add_line(shoulder, 'MEEActivationGain/1', 'MEEActivationBias/1', 'autorouting', 'on');
+function connect_feedback_blocks(shoulder)
+ensure_signal_connection(shoulder, 'ElbowXTarget', 1, 'ElbowXError', 1);
+ensure_signal_connection(shoulder, 'elbow_x_global', 1, 'ElbowXError', 2);
+ensure_signal_connection(shoulder, 'ElbowXError', 1, 'PositionFeedback', 1);
+ensure_signal_connection(shoulder, 'PositionFeedback', 1, 'ShoulderEffort', 1);
+ensure_signal_connection(shoulder, 'qdot2', 1, 'VelocityDamping', 1);
+ensure_signal_connection(shoulder, 'VelocityDamping', 1, 'ShoulderEffort', 2);
+ensure_signal_connection(shoulder, 'ShoulderEffort', 1, 'LimitShoulderEffort', 1);
+ensure_signal_connection(shoulder, 'LimitShoulderEffort', 1, 'MEFActivationGain', 1);
+ensure_signal_connection(shoulder, 'LimitShoulderEffort', 1, 'MEEActivationGain', 1);
+ensure_signal_connection(shoulder, 'MEFActivationGain', 1, 'MEFExcitationLimit', 1);
+ensure_signal_connection(shoulder, 'MEEActivationGain', 1, 'MEEExcitationLimit', 1);
+end
 
+function ensure_signal_connection(system, source_name, source_index, ...
+        destination_name, destination_index)
+source_ports = get_param([system '/' source_name], 'PortHandles');
+destination_ports = get_param([system '/' destination_name], 'PortHandles');
+source_port = source_ports.Outport(source_index);
+destination_port = destination_ports.Inport(destination_index);
+line_handle = get_param(destination_port, 'Line');
+if line_handle == -1
+    add_line(system, source_port, destination_port, 'autorouting', 'on');
+    return;
+end
+
+connected_source = get_param(line_handle, 'SrcPortHandle');
+if connected_source ~= source_port
+    delete_line(line_handle);
+    add_line(system, source_port, destination_port, 'autorouting', 'on');
+end
 end
 
 function ensure_global_x_input(model_name, shoulder)
