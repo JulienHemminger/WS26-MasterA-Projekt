@@ -34,6 +34,16 @@ if numel(time) ~= numel(elbow_x_global)
 end
 tracking_error = abs(elbow_x_global - target_x);
 
+sample_indices = unique(round(linspace(1, numel(time), min(20, numel(time)))));
+fprintf('\nElbow X tracking samples (global coordinates):\n');
+fprintf('%10s %16s %16s %16s\n', ...
+    'Time (s)', 'Elbow X (m)', 'Target X (m)', 'Abs Error (m)');
+for i = 1:numel(sample_indices)
+    sample = sample_indices(i);
+    fprintf('%10.4f %+16.6f %+16.6f %16.6f\n', ...
+        time(sample), elbow_x_global(sample), target_x, tracking_error(sample));
+end
+
 figure;
 yyaxis left;
 plot(time, tracking_error, 'LineWidth', 1.5);

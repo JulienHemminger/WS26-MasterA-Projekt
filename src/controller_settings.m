@@ -17,7 +17,7 @@ k_MEE = 10;
 % Elbow X-position controller
 elbow_x_target_min = -0.31; % [m]
 elbow_x_target_max = 0.31; % [m]
-elbow_x_arm_length = 0.31; % [m]
-elbow_x_position_gain = 0.01; % [1/m]
-elbow_x_velocity_gain = 0.005; % [s/rad]
-elbow_x_excitation_limit = 0.005; % [0..1], limits shoulder excitation to 0.5%
+elbow_x_position_gain = 1; % excitation command per radian of shoulder-angle error
+elbow_x_velocity_gain = controller_period_min / (2 * pi); % [s], damping time constant
+elbow_x_integral_gain = 1 / controller_period_min; % [1/s], removes steady holding error
+elbow_x_excitation_limit = 1; % [0..1], full available shoulder-muscle command
