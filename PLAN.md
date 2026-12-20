@@ -14,9 +14,9 @@ fuck it just use our existing matlab model. nobody cares.
 
 ## Do ROADMAP.md: make model draw polypaths
 
+##### Examin range of motion of arm TODO
 
-
-##### Adjust damping/.. parameters
+##### Adjust damping/.. parameters TODO
 
 at some point i will have to find better damping parameters, etc e.g. "damping time" in "controller\_settings.m". in some configurations it causes the arm to lift to much/to little (pretty small error=0.05 tho), sometimes it causes jittering,&#x20;
 
