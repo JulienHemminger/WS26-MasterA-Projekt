@@ -8,6 +8,7 @@ end
 project_root = fileparts(fileparts(mfilename('fullpath')));
 addpath(genpath(fullfile(project_root, 'src')));
 open_system(model_name);
+elbow_controller_task = 'x';
 run(fullfile(project_root, 'src', 'init.m'));
 
 simulation_output = sim(model_name);

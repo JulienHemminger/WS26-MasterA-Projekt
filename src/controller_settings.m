@@ -21,3 +21,11 @@ elbow_x_position_gain = 20; % excitation command per meter of elbow X error
 elbow_x_velocity_gain = 0.2 * elbow_x_position_gain; % [command*s/m], 0.2 s damping time
 elbow_x_integral_gain = elbow_x_position_gain / controller_period_min; % [command/(m*s)]
 elbow_x_excitation_limit = 1; % [0..1], full available shoulder-muscle command
+
+% Elbow Y-position controller
+elbow_y_target_min = -0.31; % [m]
+elbow_y_target_max = 0.0; % [m]
+elbow_y_position_gain = 20; % excitation command per meter of elbow Y error
+elbow_y_velocity_gain = 0.2 * elbow_y_position_gain; % [command*s/m], 0.2 s damping time
+elbow_y_integral_gain = elbow_y_position_gain / controller_period_min; % [command/(m*s)]
+elbow_y_excitation_limit = 1; % [0..1], full available shoulder-muscle command
