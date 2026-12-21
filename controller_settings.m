@@ -1,5 +1,7 @@
 %% Controller Setting
-% Use this script to set different parameters for your controller
+% Legacy feedforward/feedback settings retained for compatibility.
+% The current muscle model uses keyboard_muscle_controller instead; these
+% values are no longer connected to the active model.
 
 %% Extensor controller parameter
 mode_MEF = 3; %(), switch index extensor controller: 1 = Feedforward control, 2 = Feedback control, 3 = Feedforward + feedback control

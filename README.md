@@ -2,6 +2,25 @@
 
 ## Implementierung
 
+### Muskelsteuerung per Tastatur
+
+Beim Simulationsstart öffnet sich ein
+Tastaturfenster. Solange das Fenster fokussiert ist, aktiviert das Drücken
+einer Taste den zugehörigen Muskel mit dem maximalen Ansteuerungssignal
+(u = 1); beim Loslassen wird das Signal auf 0 gesetzt.
+
+| Taste | Muskel              |
+| ----- | ------------------- |
+| A     | Hand - Flexor       |
+| S     | Hand - Extensor     |
+| D     | Schulter - Flexor   |
+| F     | Schulter - Extensor |
+| G     | Unterarm - Flexor   |
+| H     | Unterarm - Extensor |
+
+Beim Fokusverlust des Tastaturfensters und beim Schließen der Simulation
+werden alle Muskelaktivierungen auf 0 gesetzt.
+
 ~~\* Arm und Muskeln fertig bauen (Schulter, Handgelenk usw.).~~
 
 * Muskeln parametrisieren und initialisieren,
