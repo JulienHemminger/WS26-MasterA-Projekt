@@ -1,8 +1,14 @@
+TODO
+
+* do i start from scratch(NO)? or do i modify existing (YES)?
+
+
+
 # Step 1
 
-* build shoulder joint + upper arm bone + muscles
+* build shoulder joint + upper arm bone + muscles (lower arm+finger are dangling)
 * validify construction (e.g. with random controller)
-* add point aim control for it
+* add point aim control for it - GOT TO HERE
 * validify construction + control
 
 # Step 2

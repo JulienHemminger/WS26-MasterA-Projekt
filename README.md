@@ -20,22 +20,14 @@ is obviously not 100% realistic/human-like (e.g. real humans move their limbs di
 
 ## Implementierung
 
-* ~~Arm und Muskeln fertig bauen (Schulter, Handgelenk usw.).~~
-
-- ~~Muskeln parametrisieren und initialisieren,~~\
-  ~~in der Literatur nachschauen, wie man die parametrisieren muss. angle limits per joint? e.g. upper arm cannot be inside lower arm~~
-
-- ~~Visualisierung:~~\
-  ~~Torso- und Handflächen-Block (keine Muskeln visualisieren. Ist teuer, aufwendig, macht alles komplizierter)~~
-
-- Steuerung bauen, um einen Kreis (fixer Mittelpunkt, fixer Radius, also eventuell hardcoden)
+* Steuerung bauen, um einen Kreis (fixer Mittelpunkt, fixer Radius, also eventuell hardcoden)
   mit den Fingerspitzen zu zeichnen.
 
-- Wenn Zeit bleibt: Kreise mit beliebigen Mittelpunkten zeichnen.
+* Wenn Zeit bleibt: Kreise mit beliebigen Mittelpunkten zeichnen.
 
-- Wenn Zeit bleibt: Kreise mit beliebigem Radius zeichnen.
+* Wenn Zeit bleibt: Kreise mit beliebigem Radius zeichnen.
 
-- Wenn Zeit bleibt: auf allgemeine Pfade verallgemeinern
+* Wenn Zeit bleibt: auf allgemeine Pfade verallgemeinern
   (z. B. Ellipsen, Quadrate, Strichmännchen malen, Schreibschrift schreiben?).
 
 ## Vortrag
