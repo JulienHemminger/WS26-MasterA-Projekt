@@ -14,14 +14,10 @@ fuck it just use our existing matlab model. nobody cares.
 
 ## Do ROADMAP.md:
 
-
-
 * ask Tobi for help?
 * dont fix it: NO, it is pretty limiting. i wanna fix it
 * fix it in current code: NO, copilot isnt able to. tried 10 times or sthm
 * fix in e.g. old code (e.g. what tobi sent, or first time i added random controller?)
-
-
 
 
 
