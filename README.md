@@ -12,6 +12,12 @@ init
 open_system('TwoSegmentArm_Musclesr2020a')
 ```
 
+## Infos
+
+arm never goes out of z-plane. is much simpler (less redundancy, less muscles..), we dont need full 3D it for drawing on wall/white\_board
+
+is obviously not 100% realistic/human-like (e.g. real humans move their limbs differently, even drawing on wall is motion in 3d, etc..)
+
 ## Implementierung
 
 * ~~Arm und Muskeln fertig bauen (Schulter, Handgelenk usw.).~~
@@ -55,10 +61,6 @@ see PLAN.md in commit "validify bone/joint/DOF configuration" in "julien-dev-sel
 * a real human standing in front of a blackboard doesnt move like this. movements are mostly 2d but theres also a bit of mov\&rot in 3d (we sorta ignore this)
 * our basic 2d "arm" is obviously not equivalent to a real human arm (3d, different joints, way more muscles, etc).
 
-
-
-
-
 ## Documentation
 
 Parameter
@@ -72,4 +74,3 @@ d 0.09
 Mass 0.5
 
 I 0.0014
-

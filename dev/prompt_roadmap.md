@@ -5,7 +5,7 @@ Only muscles that actuate the shoulder joint are controlled. The elbow and wrist
 ### Step 1.1: Move Elbow Target X (1 Target Coordinate, 1 Free Coordinate)
 
 * **Description:** Make the elbow's x-position reach a target X position ($(X = X_{target}$)). The y coordinate of the elbow is free to do whatever. Every time the simulation is run, a new $(X_{target}$) is randomly generated in the reachable range ($(X_{target} \in [-0.31\text{ m}, 0.31\text{ m}]$)).
-XXXXXXXXXXXXXXXXXXX TOO HIGH: -0.015431 -0.109643
+  XXXXXXXXXXXXXXXXXXX TOO HIGH: -0.015431 -0.109643
 * **Muscle Control Feature:**
   * Actuate shoulder muscles.
 * **Testing & Error Script:**
