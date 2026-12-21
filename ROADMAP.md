@@ -14,7 +14,7 @@ XXXXXXXXXXXXXXXXXXX TOO HIGH: -0.015431 -0.109643
 
 ### Step 1.2: Move Elbow Target Y (1 Target Coordinate, 1 Free Coordinate)
 
-* **Description:** Make the elbow's y-position reach a target Y position ($(Y = Y_{target}$)). The x coordinate of the elbow is free to do whatever. Every time the simulation is run, a new $(Y_{target}$) is randomly generated in the reachable range ($(Y_{target} \in [0.0\text{ m}, 0.31\text{ m}]$)).
+* **Description:** Make the elbow's y-position reach a target Y position ($(Y = Y_{target}$)). The x coordinate of the elbow is free to do whatever. Every time the simulation is run, a new $(Y_{target}$) is randomly generated in the reachable range ($(Y_{target} \in [-0.31\text{ m}, 0.31\text{ m}]$)).
 * **Muscle Control Feature:**
   * Actuate shoulder muscles.
 * **Testing & Error Script:**
