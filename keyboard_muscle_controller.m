@@ -1,5 +1,5 @@
 function keyboard_muscle_controller(action, modelName)
-% Keyboard controller for the six muscle actuators in the arm model.
+% Keyboard controller for the eight-muscle arm model.
 
 if nargin < 1 || isempty(action)
     action = 'start';
@@ -17,7 +17,9 @@ switch lower(action)
         [keys, labels, blocks] = muscleBindings(modelName);
         keyboard_muscle_controller('stop', modelName);
         for i = 1:numel(blocks)
-            set_param(blocks{i}, 'Value', '0');
+            if ~isempty(blocks{i})
+                set_param(blocks{i}, 'Value', '0');
+            end
         end
 
         controllerFigure = figure( ...
@@ -41,11 +43,12 @@ switch lower(action)
             'String', sprintf([ ...
                 'Hold a key to activate its muscle at 100%%.\n' ...
                 'Release the key to set activation to 0.\n\n' ...
-                '%s  %s\n%s  %s\n%s  %s\n' ...
-                '%s  %s\n%s  %s\n%s  %s'], ...
+                '%s  %s\n%s  %s\n%s  %s\n%s  %s\n' ...
+                '%s  %s\n%s  %s\n%s  %s\n%s  %s'], ...
                 upper(keys{1}), labels{1}, upper(keys{2}), labels{2}, ...
                 upper(keys{3}), labels{3}, upper(keys{4}), labels{4}, ...
-                upper(keys{5}), labels{5}, upper(keys{6}), labels{6}));
+                upper(keys{5}), labels{5}, upper(keys{6}), labels{6}, ...
+                upper(keys{7}), labels{7}, upper(keys{8}), labels{8}));
         if isprop(controllerFigure, 'WindowFocusLostFcn')
             set(controllerFigure, 'WindowFocusLostFcn', @focusLost);
         end
@@ -65,7 +68,9 @@ switch lower(action)
             figureBlocks = getappdata(controllerFigures(i), 'KeyboardBlockPaths');
             if bdIsLoaded(figureModel)
                 for j = 1:numel(figureBlocks)
-                    set_param(figureBlocks{j}, 'Value', '0');
+                    if ~isempty(figureBlocks{j})
+                        set_param(figureBlocks{j}, 'Value', '0');
+                    end
                 end
             end
             delete(controllerFigures(i));
@@ -107,9 +112,13 @@ end
         pressedKeys(keyIndex) = isPressed;
         setappdata(controllerFigure, 'PressedKeys', pressedKeys);
         if isPressed
-            set_param(blocks{keyIndex}, 'Value', '1');
+            if ~isempty(blocks{keyIndex})
+                set_param(blocks{keyIndex}, 'Value', '1');
+            end
         else
-            set_param(blocks{keyIndex}, 'Value', '0');
+            if ~isempty(blocks{keyIndex})
+                set_param(blocks{keyIndex}, 'Value', '0');
+            end
         end
     end
 
@@ -120,7 +129,7 @@ end
 
         pressedKeys = getappdata(controllerFigure, 'PressedKeys');
         for keyIndex = 1:numel(blocks)
-            if pressedKeys(keyIndex)
+            if pressedKeys(keyIndex) && ~isempty(blocks{keyIndex})
                 set_param(blocks{keyIndex}, 'Value', '0');
             end
         end
@@ -129,25 +138,35 @@ end
 end
 
 function [keys, labels, blocks] = muscleBindings(modelName)
-keys = {'a', 's', 'd', 'f', 'g', 'h'};
+keys = {'a', 's', 'd', 'f', 'g', 'h', 'j', 'k'};
 labels = { ...
-    'Hand - Flexor', 'Hand - Extensor', ...
     'Shoulder - Flexor', 'Shoulder - Extensor', ...
-    'Underarm - Flexor', 'Underarm - Extensor'};
-groups = {'Muscles Hand', 'Muscles Shoulder', 'Muscles Underarm'};
-subsystems = {'Subsystem1', 'Subsystem2'};
-blocks = cell(1, numel(keys));
+    'Elbow - Flexor', 'Elbow - Extensor', ...
+    'Wrist - Flexor', 'Wrist - Extensor', ...
+    'Shoulder-Elbow - Biarticular Flexor', ...
+    'Shoulder-Elbow - Biarticular Extensor'};
 
-index = 1;
-for groupIndex = 1:numel(groups)
-    for subsystemIndex = 1:numel(subsystems)
-        blocks{index} = sprintf('%s/%s/%s/Keyboard Input', ...
-            modelName, groups{groupIndex}, subsystems{subsystemIndex});
-        if getSimulinkBlockHandle(blocks{index}) == -1
-            error('keyboard_muscle_controller:MissingInput', ...
-                'Keyboard input block not found: %s', blocks{index});
+candidates = { ...
+    {'Muscles Shoulder/Subsystem1/Keyboard Input'}, ...
+    {'Muscles Shoulder/Subsystem2/Keyboard Input'}, ...
+    {'Muscles Underarm/Subsystem1/Keyboard Input'}, ...
+    {'Muscles Underarm/Subsystem2/Keyboard Input'}, ...
+    {'Muscles Hand/Subsystem1/Keyboard Input'}, ...
+    {'Muscles Hand/Subsystem2/Keyboard Input'}, ...
+    {'Muscles Shoulder-Elbow/Subsystem1/Keyboard Input', ...
+     'Muscles Shoulder/Subsystem3/Keyboard Input'}, ...
+    {'Muscles Shoulder-Elbow/Subsystem2/Keyboard Input', ...
+     'Muscles Shoulder/Subsystem4/Keyboard Input'}};
+
+blocks = cell(1, numel(keys));
+for muscleIndex = 1:numel(candidates)
+    blocks{muscleIndex} = '';
+    for candidateIndex = 1:numel(candidates{muscleIndex})
+        blockPath = sprintf('%s/%s', modelName, candidates{muscleIndex}{candidateIndex});
+        if getSimulinkBlockHandle(blockPath) ~= -1
+            blocks{muscleIndex} = blockPath;
+            break;
         end
-        index = index + 1;
     end
 end
 end

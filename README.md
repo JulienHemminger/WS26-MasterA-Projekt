@@ -2,44 +2,17 @@
 
 ## Implementierung
 
-### Muskelsteuerung per Tastatur
+* **Shoulder joint angle limits**
+  * angle zero = vertical down, negative z-axis;:
+  * angle limits $[-90^\circ, +90^\circ]$ in the x-y plane
 
-Beim Simulationsstart öffnet sich ein
-Tastaturfenster. Solange das Fenster fokussiert ist, aktiviert das Drücken
-einer Taste den zugehörigen Muskel mit dem maximalen Ansteuerungssignal
-(u = 1); beim Loslassen wird das Signal auf 0 gesetzt.
+* **Elbow joint angle limits**
+  * angle zero = collinear extension with upper arm (parent link axis)
+  * angle limits $[0^\circ, +150^\circ]$ in the x-y plane
 
-| Taste | Muskel              |
-| ----- | ------------------- |
-| A     | Hand - Flexor       |
-| S     | Hand - Extensor     |
-| D     | Schulter - Flexor   |
-| F     | Schulter - Extensor |
-| G     | Unterarm - Flexor   |
-| H     | Unterarm - Extensor |
-
-Beim Fokusverlust des Tastaturfensters und beim Schließen der Simulation
-werden alle Muskelaktivierungen auf 0 gesetzt.
-
-~~\* Arm und Muskeln fertig bauen (Schulter, Handgelenk usw.).~~
-
-* Muskeln parametrisieren und initialisieren,
-  in der Literatur nachschauen, wie man die parametrisieren muss. angle limits per joint? e.g. upper arm cannot be inside lower arm
-  * to test: controller der range-of-motion abtastet? oder mit key input?
-
-* Eventuell andere Visualisierung:
-  den Arm menschenähnlicher aussehen lassen und Muskeln sichtbar machen,
-  Torso-block hinzufügen – ist auch nützlich zum Testen und Debuggen.
-
-* Steuerung bauen, um einen Kreis (fixer Mittelpunkt, fixer Radius, also eventuell hardcoden)
-  mit den Fingerspitzen zu zeichnen.
-
-* Wenn Zeit bleibt: Kreise mit beliebigen Mittelpunkten zeichnen.
-
-* Wenn Zeit bleibt: Kreise mit beliebigem Radius zeichnen.
-
-* Wenn Zeit bleibt: auf allgemeine Pfade verallgemeinern
-  (z. B. Ellipsen, Quadrate, Strichmännchen malen, Schreibschrift schreiben?).
+* **Wrist joint angle limits**
+  * angle zero = collinear extension with lower arm (parent link axis)
+  * angle limits $[-60^\circ, +60^\circ]$ in the x-y plane
 
 ## Vortrag
 

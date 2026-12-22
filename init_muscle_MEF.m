@@ -15,12 +15,12 @@
 
 % contractile element (CE)
 %===========================
-Param_Mus_MEF.CE.F_max = 1420;                 % F_max in [N] %source: Kistemaker2006, 
-Param_Mus_MEF.CE.l_CEopt = 0.092;              % optimal length of CE in [m] %source: Kistemaker2006,
+Param_Mus_MEF.CE.F_max = 987.3;                 % F_max in [N] % elbow flexor
+Param_Mus_MEF.CE.l_CEopt = 0.086;               % optimal length of CE in [m]
 
 % serial elastic element (SEE)
 % ============================
-Param_Mus_MEF.SEE.l_SEE0        = 0.172;       % rest length of SEE in [m]
+Param_Mus_MEF.SEE.l_SEE0        = 0.054;       % rest length of SEE in [m]
 
 % load standard parameter set
 Param_Mus_MEF = Library_mtu_simulink_mtu_standard_parameters(Param_Mus_MEF);

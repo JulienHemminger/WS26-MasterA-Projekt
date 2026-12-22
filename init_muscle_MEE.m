@@ -18,12 +18,12 @@ perturbation_magnitude = 5;
 
 % contractile element (CE)
 %===========================
-Param_Mus_MEE.CE.F_max = 1550;                 % F_max in [N] %source: Kistemaker2006, 
-Param_Mus_MEE.CE.l_CEopt = 0.093;              % optimal length of CE in [m] %source: Kistemaker2006,
+Param_Mus_MEE.CE.F_max = 1200;                 % F_max in [N] % elbow extensor
+Param_Mus_MEE.CE.l_CEopt = 0.114;              % optimal length of CE in [m]
 
 % serial elastic element (SEE)
 % ============================
-Param_Mus_MEE.SEE.l_SEE0        = 0.187;       % rest length of SEE in [m]
+Param_Mus_MEE.SEE.l_SEE0        = 0.098;       % rest length of SEE in [m]
 
 % load standard parameter set
 Param_Mus_MEE = Library_mtu_simulink_mtu_standard_parameters(Param_Mus_MEE);
