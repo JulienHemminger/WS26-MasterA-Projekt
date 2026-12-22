@@ -1,18 +1,15 @@
-* **Shoulder joint angle limits**
-  * angle zero = vertical down, negative z-axis;:
-  * angle limits $[-90^\circ, +90^\circ]$ in the x-y plane
+last left off at:&#x20;
 
-* **Elbow joint angle limits**
-  * angle zero = collinear extension with upper arm (parent link axis)
-  * angle limits $[0^\circ, +150^\circ]$ in the x-y plane
+`the muscles at the shoulder Right now only manage to lift the arm horizontally if there's a lot of momentum/swinging of e.g. the lower arm. but they aren't strong enough to always lift the arm horizontally by themselves`
 
-* **Wrist joint angle limits**
-  * angle zero = collinear extension with lower arm (parent link axis)
-  * angle limits $[-60^\circ, +60^\circ]$ in the x-y plane
 
-* add another shoulder muscle
 
-* test adjusting limbs weight: No, set all to 0.1 didnt change anything
+
+
+how do i "merge" my brances
+
+* change muscle config in "joint space dev": YES?
+* bring controller (+DebugLine, File Structure, ...) to "muscle config" branch: NO?
 
 # Step 1
 
@@ -42,3 +39,17 @@ at some point i will have to find better damping parameters, etc e.g. "damping t
 ##### Visual tweaks
 
 do i move torso "back" (behind arm)?
+
+
+
+
+
+Master A
+
+• remove [PLAN.md](http://plan.md) [ROADMAP.pm](http://roadmap.pm), etc
+
+• fix readme (run instructions, now includes Documentation-txt values)
+
+• \* remove debuz vizu? test scripts?
+
+• push to main
