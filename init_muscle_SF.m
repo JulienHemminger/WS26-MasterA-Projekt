@@ -1,4 +1,4 @@
-Param_Mus_SF.CE.F_max = 1142.6;
+Param_Mus_SF.CE.F_max = 2000;
 Param_Mus_SF.CE.l_CEopt = 0.098;
 Param_Mus_SF.SEE.l_SEE0 = 0.093;
 Param_Mus_SF.r_shoulder = 0.019;

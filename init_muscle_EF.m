@@ -1,3 +1,9 @@
+%Param_Mus_EF.CE.F_max = 1700;
+%Param_Mus_EF.CE.l_CEopt = 0.086;
+%Param_Mus_EF.SEE.l_SEE0 = 0.054;
+%Param_Mus_EF.r_elbow = -0.025;
+
+
 Param_Mus_EF.CE.F_max = 987.3;
 Param_Mus_EF.CE.l_CEopt = 0.086;
 Param_Mus_EF.SEE.l_SEE0 = 0.054;

@@ -1,7 +1,7 @@
-Param_Mus_WF.CE.F_max = 150.0;
+Param_Mus_WF.CE.F_max = 225;
 Param_Mus_WF.CE.l_CEopt = 0.063;
 Param_Mus_WF.SEE.l_SEE0 = 0.244;
-Param_Mus_WF.r_wrist = 0.014;
+Param_Mus_WF.r_wrist = -0.014;
 Param_Mus_WF = Library_mtu_simulink_mtu_standard_parameters(Param_Mus_WF);
 Param_Mus_WF.ActDyn = Library_mtu_simulink_actdyn_standard_parameters;
 Param_Mus_WF.l_MTC_init = Param_Mus_WF.CE.l_CEopt + Param_Mus_WF.SEE.l_SEE0;

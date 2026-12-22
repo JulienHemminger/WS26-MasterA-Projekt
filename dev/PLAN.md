@@ -1,13 +1,11 @@
 * keep current limited range of motion:
   * limitations are;
-    * S, only to -80° (should be 90)
-    * A, only to +60° (should be 90)
-    * D, only to 90°+30°=120° (should be around 150?)
-    * F, does the same as "D"? thats a mistake.
-    * G, -45°, should be -60°
-    * H, +80°, a bit too far, should be +60°
-    * J, ? idk what it does, barely moves arm
-    * K, ? idk what it does, barely moves arm
+    * A, only to -85° (should be 90)
+    * S, only to +85° (should be 90)
+    * D, only to 80° (should be around 150?)
+    * F, might be right. TODO test further
+    * G, H: correct +-60°
+    * J, K ? idk what it does, barely moves arm
 
 * unrealistically modify F\_max, etc to allow: YES
 
