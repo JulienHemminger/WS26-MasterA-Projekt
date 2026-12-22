@@ -2,10 +2,9 @@
   * limitations are;
     * A, only to -85° (should be 90)
     * S, only to +85° (should be 90)
-    * D, only to 80° (should be around 150?)
-    * F, might be right. TODO test further
+    * D, only to 140° (should be around 150?)
+    * F, might be right.
     * G, H: correct +-60°
-    * J, K ? idk what it does, barely moves arm
 
 * unrealistically modify F\_max, etc to allow: YES
 

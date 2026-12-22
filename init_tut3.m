@@ -7,8 +7,6 @@ init_muscle_EF;
 init_muscle_EE;
 init_muscle_WF;
 init_muscle_WE;
-init_muscle_BEF;
-init_muscle_BEE;
 %% Controller initialization
 controller_settings;
 %% Peturbation settings
