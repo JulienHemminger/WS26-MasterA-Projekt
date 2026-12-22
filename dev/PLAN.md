@@ -1,15 +1,14 @@
-last left off at:&#x20;
+"joint space dev"
 
-`the muscles at the shoulder Right now only manage to lift the arm horizontally if there's a lot of momentum/swinging of e.g. the lower arm. but they aren't strong enough to always lift the arm horizontally by themselves`
+* lost of superflous muscles. (14, we only need 6)
+* controller, plot creation, debug line
+* visu: palm and torso
 
+"muscle config"
 
+* poor project structure
 
-
-
-how do i "merge" my brances
-
-* change muscle config in "joint space dev": YES?
-* bring controller (+DebugLine, File Structure, ...) to "muscle config" branch: NO?
+bring muscle config from "muscle config" to "joint space" thingy
 
 # Step 1
 
@@ -39,10 +38,6 @@ at some point i will have to find better damping parameters, etc e.g. "damping t
 ##### Visual tweaks
 
 do i move torso "back" (behind arm)?
-
-
-
-
 
 Master A
 
