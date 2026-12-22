@@ -1,7 +1,19 @@
-TODO
 
-* do i start from scratch(NO)? or do i modify existing (YES)?
+* **Shoulder joint angle limits**
+    * angle zero = vertical down, negative z-axis;:
+    * angle limits $\[-90^\circ, +90^\circ]\$ in the x-y plane
 
+* **Elbow joint angle limits**
+    * angle zero = collinear extension with upper arm (parent link axis)
+    * angle limits $[0^\circ, +150^\circ]$ in the x-y plane
+* **Wrist joint angle limits**
+    * angle zero = collinear extension with lower arm (parent link axis)
+    * angle limits $[-60^\circ, +60^\circ]$ in the x-y plane
+
+
+
+* add another shoulder muscle
+* test adjusting limbs weight
 
 
 # Step 1
