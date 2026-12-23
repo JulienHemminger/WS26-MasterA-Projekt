@@ -1,12 +1,9 @@
-current code (src/, etc)
+remove perturbations?
 
-* lost of superflous muscles. (14, we only need 6)
-* controller, plot creation, debug line
-* visu: palm and torso
+check plot creation, testing, trgetX/Y controller
 
-"target\_muscle\_structure/"
-
-*
+* debug line: is for x tests
+* testing: script fails before it can create plots
 
 # Step 1
 
