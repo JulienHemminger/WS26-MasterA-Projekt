@@ -1,0 +1,385 @@
+>> addpath('src', 'models', 'src\init_muscles\', 'tests')
+>> open_system('TwoSegmentArm_Musclesr2020a')
+>> test_wrist_x
+TwoSegmentArm_Musclesr2020a/Muscles Underarm/Subsystem1 (u_open_EE): period 4.541 s, phase 0.632 rad
+TwoSegmentArm_Musclesr2020a/Muscles Underarm/Subsystem2 (u_open_EF): period 2.123 s, phase 0.099 rad
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 40% from left and 5% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 15% from left and 10% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYAngleError' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYCurrentAngle' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYZero' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 2' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 3' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+
+Wrist X tracking samples (global coordinates):
+  Time (s)      Wrist X (m)     Target X (m)    Abs Error (m)
+    0.0000        +0.000000        -0.467327         0.467327
+    0.0999        +0.024016        -0.467327         0.491343
+    0.2005        -0.118488        -0.467327         0.348839
+    0.4180        -0.132385        -0.467327         0.334942
+    0.7050        -0.132329        -0.467327         0.334999
+    0.9920        -0.132366        -0.467327         0.334961
+    1.2780        -0.132323        -0.467327         0.335004
+    1.5650        -0.132330        -0.467327         0.334998
+    1.8520        -0.132346        -0.467327         0.334981
+    2.1370        -0.132329        -0.467327         0.334998
+    2.4190        -0.132366        -0.467327         0.334961
+    2.7060        -0.132331        -0.467327         0.334996
+    2.9930        -0.132357        -0.467327         0.334970
+    3.2800        -0.132340        -0.467327         0.334988
+    3.5660        -0.132342        -0.467327         0.334986
+    3.8530        -0.132350        -0.467327         0.334977
+    4.1400        -0.132338        -0.467327         0.334989
+    4.4270        -0.132347        -0.467327         0.334980
+    4.7130        -0.132346        -0.467327         0.334981
+    5.0000        -0.132344        -0.467327         0.334984
+>> test_wrist_x
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 40% from left and 5% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 15% from left and 10% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYAngleError' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYCurrentAngle' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYZero' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 2' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 3' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+
+Wrist X tracking samples (global coordinates):
+  Time (s)      Wrist X (m)     Target X (m)    Abs Error (m)
+    0.0000        +0.000000        -0.212165         0.212165
+    0.0982        +0.026169        -0.212165         0.238333
+    0.3266        -0.067264        -0.212165         0.144901
+    0.5556        -0.114953        -0.212165         0.097212
+    0.7880        -0.132261        -0.212165         0.079903
+    1.0620        -0.132315        -0.212165         0.079849
+    1.3440        -0.132380        -0.212165         0.079785
+    1.6260        -0.132329        -0.212165         0.079836
+    1.9070        -0.132383        -0.212165         0.079782
+    2.1890        -0.132330        -0.212165         0.079834
+    2.4710        -0.132365        -0.212165         0.079800
+    2.7480        -0.132332        -0.212165         0.079832
+    3.0270        -0.132344        -0.212165         0.079821
+    3.3090        -0.132344        -0.212165         0.079820
+    3.5910        -0.132335        -0.212165         0.079829
+    3.8730        -0.132356        -0.212165         0.079809
+    4.1550        -0.132336        -0.212165         0.079829
+    4.4360        -0.132350        -0.212165         0.079815
+    4.7180        -0.132345        -0.212165         0.079820
+    5.0000        -0.132341        -0.212165         0.079824
+>> test_wrist_x
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 40% from left and 5% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 15% from left and 10% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYAngleError' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYCurrentAngle' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYZero' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 2' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 3' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+
+Wrist X tracking samples (global coordinates):
+  Time (s)      Wrist X (m)     Target X (m)    Abs Error (m)
+    0.0000        +0.000000        -0.071057         0.071057
+    0.1240        +0.005589        -0.071057         0.076646
+    0.3930        -0.018434        -0.071057         0.052623
+    0.6500        -0.041295        -0.071057         0.029762
+    0.9140        -0.055025        -0.071057         0.016031
+    1.1860        -0.051573        -0.071057         0.019483
+    1.4550        -0.056705        -0.071057         0.014352
+    1.7250        -0.058813        -0.071057         0.012244
+    1.9980        -0.060285        -0.071057         0.010771
+    2.2740        -0.062683        -0.071057         0.008373
+    2.5460        -0.064148        -0.071057         0.006908
+    2.8160        -0.068878        -0.071057         0.002178
+    3.0910        -0.069526        -0.071057         0.001531
+    3.3590        -0.073289        -0.071057         0.002233
+    3.6340        -0.074135        -0.071057         0.003079
+    3.9060        -0.075023        -0.071057         0.003966
+    4.1790        -0.075351        -0.071057         0.004295
+    4.4530        -0.074664        -0.071057         0.003608
+    4.7260        -0.073785        -0.071057         0.002729
+    5.0000        -0.071969        -0.071057         0.000912
+>> test_wrist_x
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 40% from left and 5% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 15% from left and 10% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYAngleError' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYCurrentAngle' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYZero' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 2' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 3' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+
+Wrist X tracking samples (global coordinates):
+  Time (s)      Wrist X (m)     Target X (m)    Abs Error (m)
+    0.0000        +0.000000        +0.342432         0.342432
+    0.2010        +0.251943        +0.342432         0.090489
+    0.4350        +0.317269        +0.342432         0.025163
+    0.6980        +0.351288        +0.342432         0.008856
+    0.9650        +0.361723        +0.342432         0.019291
+    1.2320        +0.362756        +0.342432         0.020324
+    1.4978        +0.361527        +0.342432         0.019095
+    1.7710        +0.358748        +0.342432         0.016316
+    2.0380        +0.356399        +0.342432         0.013967
+    2.3070        +0.353994        +0.342432         0.011562
+    2.5790        +0.351925        +0.342432         0.009493
+    2.8450        +0.350674        +0.342432         0.008242
+    3.1140        +0.349838        +0.342432         0.007406
+    3.3860        +0.349933        +0.342432         0.007501
+    3.6530        +0.349352        +0.342432         0.006921
+    3.9210        +0.348888        +0.342432         0.006456
+    4.1879        +0.348291        +0.342432         0.005859
+    4.4570        +0.347488        +0.342432         0.005056
+    4.7280        +0.346095        +0.342432         0.003663
+    5.0000        +0.344647        +0.342432         0.002215
+>> test_wrist_x
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 40% from left and 5% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 15% from left and 10% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYAngleError' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYCurrentAngle' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYZero' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 2' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 3' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+
+Wrist X tracking samples (global coordinates):
+  Time (s)      Wrist X (m)     Target X (m)    Abs Error (m)
+    0.0000        +0.000000        -0.063120         0.063120
+    0.1290        +0.004687        -0.063120         0.067807
+    0.4000        -0.015901        -0.063120         0.047219
+    0.6570        -0.030927        -0.063120         0.032193
+    0.9260        -0.043985        -0.063120         0.019135
+    1.1970        -0.047740        -0.063120         0.015380
+    1.4640        -0.049598        -0.063120         0.013522
+    1.7330        -0.049234        -0.063120         0.013886
+    2.0050        -0.050404        -0.063120         0.012716
+    2.2800        -0.050823        -0.063120         0.012297
+    2.5540        -0.050963        -0.063120         0.012157
+    2.8280        -0.052146        -0.063120         0.010974
+    3.1016        -0.052343        -0.063120         0.010777
+    3.3750        -0.053410        -0.063120         0.009710
+    3.6450        -0.053596        -0.063120         0.009525
+    3.9190        -0.054122        -0.063120         0.008998
+    4.1880        -0.055269        -0.063120         0.007851
+    4.4590        -0.055869        -0.063120         0.007251
+    4.7290        -0.057506        -0.063120         0.005614
+    5.0000        -0.058271        -0.063120         0.004849
+>> test_wrist_x
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 40% from left and 5% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 15% from left and 10% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYAngleError' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYCurrentAngle' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYZero' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 2' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 3' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+
+Wrist X tracking samples (global coordinates):
+  Time (s)      Wrist X (m)     Target X (m)    Abs Error (m)
+    0.0000        +0.000000        +0.295437         0.295437
+    0.2030        +0.236579        +0.295437         0.058858
+    0.4390        +0.280636        +0.295437         0.014801
+    0.7090        +0.305644        +0.295437         0.010207
+    0.9700        +0.312305        +0.295437         0.016868
+    1.2410        +0.312628        +0.295437         0.017191
+    1.5050        +0.311190        +0.295437         0.015753
+    1.7740        +0.309613        +0.295437         0.014176
+    2.0430        +0.307515        +0.295437         0.012079
+    2.3180        +0.304965        +0.295437         0.009529
+    2.5890        +0.303263        +0.295437         0.007827
+    2.8580        +0.302028        +0.295437         0.006592
+    3.1250        +0.301141        +0.295437         0.005704
+    3.3930        +0.300217        +0.295437         0.004781
+    3.6590        +0.299512        +0.295437         0.004075
+    3.9280        +0.298998        +0.295437         0.003562
+    4.1912        +0.298249        +0.295437         0.002812
+    4.4610        +0.297936        +0.295437         0.002500
+    4.7290        +0.297644        +0.295437         0.002208
+    5.0000        +0.297787        +0.295437         0.002351
+>> test_wrist_x
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 40% from left and 5% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 15% from left and 10% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYAngleError' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYCurrentAngle' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYZero' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 2' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 3' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+
+Wrist X tracking samples (global coordinates):
+  Time (s)      Wrist X (m)     Target X (m)    Abs Error (m)
+    0.0000        +0.000000        +0.179914         0.179914
+    0.2310        +0.177405        +0.179914         0.002508
+    0.4850        +0.180298        +0.179914         0.000385
+    0.7560        +0.186753        +0.179914         0.006839
+    1.0457        +0.183522        +0.179914         0.003609
+    1.3460        +0.184557        +0.179914         0.004644
+    1.6450        +0.184904        +0.179914         0.004990
+    1.9560        +0.183365        +0.179914         0.003451
+    2.1360        +0.225384        +0.179914         0.045470
+    2.4070        +0.199671        +0.179914         0.019757
+    2.5875        +0.173386        +0.179914         0.006528
+    2.8260        +0.206909        +0.179914         0.026995
+    3.0810        +0.182746        +0.179914         0.002833
+    3.3780        +0.171781        +0.179914         0.008132
+    3.6710        +0.172725        +0.179914         0.007188
+    3.9750        +0.172743        +0.179914         0.007170
+    4.2390        +0.171376        +0.179914         0.008537
+    4.4560        +0.236160        +0.179914         0.056246
+    4.7290        +0.180500        +0.179914         0.000586
+    5.0000        +0.172126        +0.179914         0.007788
+>> test_wrist_x
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 40% from left and 5% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 15% from left and 10% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYAngleError' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYCurrentAngle' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYZero' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 2' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 3' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+
+Wrist X tracking samples (global coordinates):
+  Time (s)      Wrist X (m)     Target X (m)    Abs Error (m)
+    0.0000        +0.000000        -0.001898         0.001898
+    0.1490        +0.019251        -0.001898         0.021149
+    0.4250        +0.022150        -0.001898         0.024048
+    0.6837        +0.010937        -0.001898         0.012835
+    0.9520        +0.002503        -0.001898         0.004401
+    1.2140        +0.002623        -0.001898         0.004521
+    1.4840        +0.003606        -0.001898         0.005504
+    1.7480        +0.005328        -0.001898         0.007226
+    2.0190        +0.006977        -0.001898         0.008875
+    2.2900        +0.003630        -0.001898         0.005528
+    2.5640        -0.002541        -0.001898         0.000643
+    2.8300        -0.003757        -0.001898         0.001859
+    3.1020        -0.003733        -0.001898         0.001836
+    3.3750        +0.000711        -0.001898         0.002608
+    3.6440        +0.003929        -0.001898         0.005827
+    3.9150        +0.006063        -0.001898         0.007961
+    4.1850        +0.003847        -0.001898         0.005745
+    4.4580        -0.001748        -0.001898         0.000149
+    4.7290        -0.004911        -0.001898         0.003013
+    5.0000        -0.004760        -0.001898         0.002862
+>> test_wrist_x
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 40% from left and 5% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 15% from left and 10% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYAngleError' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYCurrentAngle' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYZero' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 2' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 3' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+
+Wrist X tracking samples (global coordinates):
+  Time (s)      Wrist X (m)     Target X (m)    Abs Error (m)
+    0.0000        +0.000000        +0.098911         0.098911
+    0.2120        +0.119688        +0.098911         0.020778
+    0.4287        +0.104447        +0.098911         0.005536
+    0.6870        +0.102786        +0.098911         0.003875
+    0.9420        +0.089522        +0.098911         0.009389
+    1.2020        +0.097201        +0.098911         0.001709
+    1.4530        +0.099579        +0.098911         0.000668
+    1.7260        +0.103708        +0.098911         0.004797
+    1.9960        +0.099857        +0.098911         0.000946
+    2.2760        +0.097758        +0.098911         0.001153
+    2.5510        +0.100989        +0.098911         0.002078
+    2.8240        +0.102519        +0.098911         0.003608
+    3.0990        +0.097763        +0.098911         0.001147
+    3.3720        +0.099119        +0.098911         0.000209
+    3.6450        +0.102428        +0.098911         0.003518
+    3.9180        +0.098154        +0.098911         0.000757
+    4.1900        +0.098269        +0.098911         0.000641
+    4.4630        +0.102137        +0.098911         0.003226
+    4.7310        +0.097435        +0.098911         0.001475
+    5.0000        +0.099111        +0.098911         0.000200
+>> test_wrist_x
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 40% from left and 5% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: Unconnected line found in 'TwoSegmentArm_Musclesr2020a' (starts 15% from left and 10% from top of view) 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYAngleError' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYCurrentAngle' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 1' of block 'TwoSegmentArm_Musclesr2020a/Muscles Shoulder/ElbowXYZero' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 2' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+Warning: 'Output Port 3' of block 'TwoSegmentArm_Musclesr2020a/GlobalWristPositionComponents' is not connected. 
+> In test_wrist_x (line 14) 
+
+Wrist X tracking samples (global coordinates):
+  Time (s)      Wrist X (m)     Target X (m)    Abs Error (m)
+    0.0000        +0.000000        -0.284090         0.284090
+    0.0988        +0.025388        -0.284090         0.309477
+    0.2890        -0.119965        -0.284090         0.164125
+    0.5100        -0.132307        -0.284090         0.151782
+    0.7910        -0.132370        -0.284090         0.151720
+    1.0720        -0.132326        -0.284090         0.151763
+    1.3520        -0.132384        -0.284090         0.151706
+    1.6330        -0.132330        -0.284090         0.151759
+    1.9140        -0.132374        -0.284090         0.151716
+    2.1950        -0.132331        -0.284090         0.151759
+    2.4730        -0.132352        -0.284090         0.151738
+    2.7540        -0.132338        -0.284090         0.151752
+    3.0350        -0.132337        -0.284090         0.151753
+    3.3160        -0.132353        -0.284090         0.151737
+    3.5960        -0.132334        -0.284090         0.151756
+    3.8770        -0.132354        -0.284090         0.151736
+    4.1580        -0.132341        -0.284090         0.151748
+    4.4390        -0.132344        -0.284090         0.151746
+    4.7190        -0.132348        -0.284090         0.151742
+    5.0000        -0.132344        -0.284090         0.151746
+>> 

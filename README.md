@@ -18,6 +18,13 @@ arm never goes out of z-plane. is much simpler (less redundancy, less muscles..)
 
 is obviously not 100% realistic/human-like (e.g. real humans move their limbs differently, even drawing on wall is motion in 3d, etc..)
 
+Monoarticular Shoulder Flexor (SF): Actuates shoulder flexion ($0^\circ \to +90^\circ$).
+Monoarticular Shoulder Extensor (SE): Actuates shoulder extension ($0^\circ \to -90^\circ$).
+Monoarticular Elbow Flexor (EF): Actuates elbow flexion ($0^\circ \to +150^\circ$).
+Monoarticular Elbow Extensor (EE): Actuates elbow extension ($+150^\circ \to 0^\circ$).
+Monoarticular Wrist Flexor (WF): Actuates wrist flexion ($0^\circ \to +60^\circ$).
+Monoarticular Wrist Extensor (WE): Actuates wrist extension ($0^\circ \to -60^\circ$).
+
 ## Implementierung
 
 * Steuerung bauen, um einen Kreis (fixer Mittelpunkt, fixer Radius, also eventuell hardcoden)

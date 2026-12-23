@@ -289,7 +289,9 @@ else
     source_port = get_param(line_handle, 'SrcPortHandle');
     source_ports = get_param([model_name '/GlobalElbowPositionComponents'], 'PortHandles');
     if source_port ~= source_ports.Outport(1)
-        error('The elbow X input of "%s" is connected to an unexpected signal.', shoulder);
+        delete_line(line_handle);
+        add_line(model_name, source_ports.Outport(1), global_x_port, ...
+            'autorouting', 'on');
     end
 end
 end

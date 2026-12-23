@@ -34,15 +34,17 @@ Only muscles that actuate the shoulder joint are controlled. The elbow and wrist
 
 ## 2. Shoulder + Elbow Joint Rotation (Wrist Position Control)
 
-Muscles that actuate both the shoulder and elbow joints are controlled. The wrist joint is unconstrained and can wobble freely—its state is ignored because it does not alter the position of the wrist joint center.
+Muscles that actuate both the shoulder and elbow joints are controlled. The wrist joint and the muscles acting on it are unconstrained and can wobble freely—their state is ignored because it does not alter the position of the wrist joint center.
 
 ### Step 2.1: Move Wrist Target X (1 Target Coordinate, 1 Free Coordinate)
 
 * **Description:** Make the wrist's x-position reach a target X position ($(X = X_{target}$)). The y coordinate of the wrist is free to do whatever. Every time the simulation is run, a new $(X_{target}$) is randomly generated in the reachable range ($(X_{target} \in [-0.58\text{ m}, 0.58\text{ m}]$)).
 * **Muscle Control Feature:**
-  * Actuate shoulder muscles, elbow monoarticulars, and biarticular muscles.
+  * Actuate shoulder muscles, elbow muscles.
+  * Re-use the shoulder targeting already implemented in the code and extend it.
 * **Testing & Error Script:**
   * **Script:** `tests/test_wrist_x.m`
+  * move the X-debug line to targetX. hide/remove the Y-debug line.
   * Plot $(\text{error}(t) = |X_{wrist}(t) - X_{target}|$) over time.
 
 ### Step 2.2: Move Wrist Target Y (1 Target Coordinate, 1 Free Coordinate)
