@@ -58,11 +58,13 @@ Muscles that actuate both the shoulder and elbow joints are controlled. The wris
 
 ### Step 2.3: Move Wrist Target X and Y (2 Target Coordinates, 0 Free Coordinates)
 
-* **Description:** Make the wrist reach target X and Y positions ($(X = X_{target}, Y = Y_{target}$)). Every time the simulation is run, a new 2D target point $((X_{target}, Y_{target})$) is randomly generated in the reachable range ($(0.04\text{ m} \le \sqrt{X^2 + Y^2} \le 0.58\text{ m}$)).
+* **Description:** Make the wrist reach target X and Y positions ($(X = X_{target}, Y = Y_{target}$)). Every time the simulation is run, a new 2D target point $((X_{target}, Y_{target})$) is randomly generated. in the reachable range (a filled circle, so $(\sqrt{X^2 + Y^2} \le 0.598\text{ m}$)).
 * **Muscle Control Feature:**
-  * Actuate shoulder muscles, elbow monoarticulars, and biarticular muscles.
+  * Actuate shoulder and elbow muscles.
 * **Testing & Error Script:**
   * **Script:** `tests/test_wrist_xy.m`
+  * Add/modify existing debug line for the targetX and targetY (the line visualizes the values for targetX and targetY).
+  * re-use the well-tested controller from "Step 2.1: Move Wrist Target X" which in turn re-uses the "move elbow target" controller.
   * Plot $(\text{error}(t) = \sqrt{(X_{wrist}(t) - X_{target})^2 + (Y_{wrist}(t) - Y_{target})^2}$) over time.
 
 ***

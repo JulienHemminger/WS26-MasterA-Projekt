@@ -25,6 +25,11 @@ Monoarticular Elbow Extensor (EE): Actuates elbow extension ($+150^\circ \to 0^\
 Monoarticular Wrist Flexor (WF): Actuates wrist flexion ($0^\circ \to +60^\circ$).
 Monoarticular Wrist Extensor (WE): Actuates wrist extension ($0^\circ \to -60^\circ$).
 
+lengths
+* upper arm: 0.335
+* lower arm: 0.263
+* finger(includes palm): 0.18 
+
 ## Implementierung
 
 * Steuerung bauen, um einen Kreis (fixer Mittelpunkt, fixer Radius, also eventuell hardcoden)
