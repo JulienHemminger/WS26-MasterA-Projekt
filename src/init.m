@@ -33,5 +33,3 @@ switch elbow_controller_task
         error('Unsupported elbow_controller_task "%s". Use "x" or "y".', ...
             elbow_controller_task);
 end
-%% Peturbation settings
-perturbation_control;

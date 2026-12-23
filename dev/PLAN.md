@@ -1,9 +1,10 @@
-remove perturbations?
+silence console orange warnings
 
-check plot creation, testing, trgetX/Y controller
+Teste testfehler mit anderen Muskelnparametern.
+• funktioniert auch für andere Parameter: control first then muscles/angles/params
+• If not; fix muscle params, then controller
 
-* debug line: is for x tests
-* testing: script fails before it can create plots
+idk why the shoulder angle range is diff now (in muscle\_config it was at most 90°, but now it makes almost 180°)
 
 # Step 1
 
