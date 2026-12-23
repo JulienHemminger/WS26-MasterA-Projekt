@@ -231,7 +231,9 @@ callback = get_param(model_name, 'InitFcn');
 callback_lines = regexp(callback, '\r\n|\n|\r', 'split');
 keep_line = true(size(callback_lines));
 markers_to_replace = {marker, '% configure_elbow_x_controller target', ...
-    '% configure_elbow_y_controller target'};
+    '% configure_elbow_y_controller target', ...
+    '% configure_wrist_x_controller target', ...
+    '% configure_wrist_xy_controller target'};
 for i = 1:numel(callback_lines)
     for j = 1:numel(markers_to_replace)
         if ~isempty(strfind(callback_lines{i}, markers_to_replace{j}))

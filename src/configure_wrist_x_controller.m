@@ -275,7 +275,8 @@ callback_lines = regexp(callback, '\r\n|\n|\r', 'split');
 keep_line = true(size(callback_lines));
 old_markers = {'% configure_elbow_x_controller target', ...
     '% configure_elbow_y_controller target', ...
-    '% configure_elbow_xy_controller target', marker};
+    '% configure_elbow_xy_controller target', ...
+    '% configure_wrist_xy_controller target', marker};
 for i = 1:numel(callback_lines)
     for j = 1:numel(old_markers)
         if ~isempty(strfind(callback_lines{i}, old_markers{j}))

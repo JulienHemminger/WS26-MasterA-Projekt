@@ -25,6 +25,7 @@ elbow_x_excitation_limit = 1; % [0..1], full available shoulder-muscle command
 % Wrist X-position controller
 wrist_x_target_min = -0.58; % [m]
 wrist_x_target_max = 0.58; % [m]
+wrist_xy_target_radius = 0.598; % [m]
 
 % Elbow Y-position controller
 elbow_y_target_min = -0.31; % [m]
