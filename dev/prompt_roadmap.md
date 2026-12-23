@@ -27,6 +27,7 @@ Only muscles that actuate the shoulder joint are controlled. The elbow and wrist
   * Actuate shoulder muscles.
 * **Testing & Error Script:**
   * **Script:** `tests/test_elbow_xy.m`
+  * there already is a debug line which shows targetX in the code. Create a new debug line that shows targetY.
   * Plot $(\text{error}(t) = \sqrt{(X_{elbow}(t) - X_{target})^2 + (Y_{elbow}(t) - Y_{target})^2}$) over time.
 
 ***

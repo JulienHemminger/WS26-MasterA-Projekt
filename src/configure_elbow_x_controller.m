@@ -357,7 +357,9 @@ callback = get_param(model_name, 'InitFcn');
 callback_lines = regexp(callback, '\r\n|\n|\r', 'split');
 keep_line = true(size(callback_lines));
 for i = 1:numel(callback_lines)
-    if ~isempty(strfind(callback_lines{i}, marker))
+    if ~isempty(strfind(callback_lines{i}, marker)) || ...
+            ~isempty(strfind(callback_lines{i}, ...
+            '% configure_elbow_xy_controller target'))
         keep_line(i) = false;
     end
 end
