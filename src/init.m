@@ -16,7 +16,8 @@ if isempty(model_name) || strcmp(model_name, 'simulink')
         error('Open the Simulink arm model before running init.m.');
     end
 end
-configure_sinusoidal_controller(model_name, controller_period_min, controller_period_max);
+configure_sinusoidal_controller(model_name, controller_period_min, controller_period_max, ...
+    {'SE', 'SF'});
 if ~exist('elbow_controller_task', 'var') || isempty(elbow_controller_task)
     elbow_controller_task = 'x';
 end

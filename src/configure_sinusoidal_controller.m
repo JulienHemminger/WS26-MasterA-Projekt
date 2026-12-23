@@ -1,5 +1,12 @@
-function configure_sinusoidal_controller(model_name, min_period, max_period)
+function configure_sinusoidal_controller(model_name, min_period, max_period, active_muscles)
 % Configure full-range sine waves that complete a cycle during the simulation.
+
+restrict_active_muscles = nargin >= 4;
+if ~restrict_active_muscles
+    active_muscles = {};
+elseif ~iscellstr(active_muscles)
+    error('active_muscles must be a cell array of muscle-name strings.');
+end
 
 validateattributes(min_period, {'numeric'}, {'scalar', 'real', 'finite', 'positive'});
 validateattributes(max_period, {'numeric'}, {'scalar', 'real', 'finite', 'positive'});
@@ -72,13 +79,24 @@ end
 seed = mod(floor(now * 86400 * 1000), 2^32 - 1);
 stream = RandStream('mt19937ar', 'Seed', seed);
 for i = 1:numel(channel_parents)
+    mode_variable = ['mode_' channel_variables{i}(length('u_open_') + 1:end)];
+    assignin('base', mode_variable, 1);
+
+    muscle_name = channel_variables{i}(length('u_open_') + 1:end);
+    if restrict_active_muscles && ~any(strcmp(active_muscles, muscle_name))
+        for j = 1:numel(channel_constants{i})
+            set_param(channel_constants{i}{j}, 'Value', '0');
+        end
+        for j = 1:numel(channel_sines{i})
+            set_param(channel_sines{i}{j}, 'Amplitude', '0', 'Bias', '0');
+        end
+        continue;
+    end
+
     % A period no longer than the run reaches both extrema at any phase.
     period = min_period + (max_period - min_period) * rand(stream);
     phase = 2 * pi * rand(stream);
     frequency = 2 * pi / period;
-
-    mode_variable = ['mode_' channel_variables{i}(length('u_open_') + 1:end)];
-    assignin('base', mode_variable, 1);
 
     for j = 1:numel(channel_constants{i})
         old_block = channel_constants{i}{j};

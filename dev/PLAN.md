@@ -1,11 +1,3 @@
-
-
-fix elbow x controller
-
-
-
-
-
 \=== Muscle params are differet now. Might need to fix this! ===
 
 * idk why the shoulder angle range is diff now (in muscle\_config it was at most 90°, but now it makes almost 180°)
