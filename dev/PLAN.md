@@ -1,13 +1,4 @@
-\=== Muscle params are differet now. Might need to fix this! ===
-
-* idk why the shoulder angle range is diff now (in muscle\_config it was at most 90°, but now it makes almost 180°)
-
-  Teste fehler mit anderen Muskelnparametern.
-
-  * if works: control first then tune muscles/angles/params
-  * if not: fix muscle params, then controller
-
-# Step 1
+## Step 1
 
 * build shoulder joint + upper arm bone + muscles (lower arm+finger are dangling)
 * validify construction (e.g. with random controller)
@@ -26,9 +17,15 @@
 * add wrist + finger
 * validify construction -> ...
 
-##### Examin range of motion of arm TODO
+##### Fine tune muscle/damping/bone/angle params
 
-##### Adjust damping/.. parameters TODO
+idk why the shoulder angle range is diff now (in muscle\_config it was at most 90°, but now it makes almost 180°)
+
+Teste fehler mit anderen Muskelnparametern.
+
+* if works: control first then tune muscles/angles/params
+* if not: fix muscle params, controller should adapt mostly
+*
 
 at some point i will have to find better damping parameters, etc e.g. "damping time" in "controller\_settings.m". in some configurations it causes the arm to lift to much/to little (pretty small error=0.05 tho), sometimes it causes jittering,
 
