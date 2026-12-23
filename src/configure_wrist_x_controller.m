@@ -14,6 +14,7 @@ end
 % The existing X controller builds the shoulder feedback and muscle overrides.
 configure_elbow_x_controller(model_name, -0.31, 0.31, position_gain, ...
     velocity_gain, integral_gain, excitation_limit);
+remove_obsolete_elbow_y_feedback(model_name);
 
 assignin('base', 'wrist_x_target', ...
     target_min + (target_max - target_min) * rand);
@@ -24,6 +25,20 @@ configure_shoulder_wrist_feedback(model_name);
 configure_elbow_muscle_overrides(model_name, excitation_limit);
 configure_wrist_target_debug_line(model_name);
 configure_target_init_callback(model_name, target_min, target_max);
+end
+
+function remove_obsolete_elbow_y_feedback(model_name)
+shoulder = [model_name '/Muscles Shoulder'];
+obsolete_blocks = {'ElbowYTarget', 'ElbowYError', 'ElbowYVelocity', ...
+    'ElbowXYTargetAndPosition', 'ElbowXYAngleError', ...
+    'ElbowXYCurrentPosition', 'ElbowXYCurrentAngle', 'ElbowXYZero'};
+for i = 1:numel(obsolete_blocks)
+    blocks = find_system(shoulder, 'SearchDepth', 1, ...
+        'Name', obsolete_blocks{i});
+    for j = 1:numel(blocks)
+        delete_block(blocks{j});
+    end
+end
 end
 
 function configure_wrist_position_sensor(model_name)
