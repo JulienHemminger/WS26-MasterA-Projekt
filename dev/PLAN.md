@@ -1,10 +1,12 @@
 silence console orange warnings
 
-Teste testfehler mit anderen Muskelnparametern.
-• funktioniert auch für andere Parameter: control first then muscles/angles/params
-• If not; fix muscle params, then controller
+=== Muscle params are differet now. Might need to fix this! ===
+* idk why the shoulder angle range is diff now (in muscle\_config it was at most 90°, but now it makes almost 180°)
 
-idk why the shoulder angle range is diff now (in muscle\_config it was at most 90°, but now it makes almost 180°)
+    Teste fehler mit anderen Muskelnparametern.
+    * if works: control first then tune muscles/angles/params
+    * if not: fix muscle params, then controller
+
 
 # Step 1
 
@@ -33,7 +35,7 @@ at some point i will have to find better damping parameters, etc e.g. "damping t
 
 ##### Visual tweaks
 
-do i move torso "back" (behind arm)?
+do i move torso "back" (behind arm)? add palm visualization?
 
 Master A
 

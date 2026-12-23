@@ -9,10 +9,10 @@ controller_period_max = 6; % [s]
 
 % Retained for the feedback blocks in the model. The sinusoidal controller
 % selects feedforward-only mode for each discovered muscle input.
-lambda_MEF = 0.05; % [m]
-k_MEF = 10;
-lambda_MEE = 0.1; % [m]
-k_MEE = 10;
+lambda_extensor = 0.05; % [m]
+k_extensor = 10;
+lambda_flexor = 0.1; % [m]
+k_flexor = 10;
 
 % Elbow X-position controller
 elbow_x_target_min = -0.31; % [m]
