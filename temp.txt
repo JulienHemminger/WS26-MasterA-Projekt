@@ -1,0 +1,15 @@
+I have my current code (src/, etc) and a "target_muscle_structure/".
+
+I want you to insert/integrate the target_muscle_structure in the current code.
+
+Use the target_muscle_structure's muscles and their parameters. Remove the superflous muscles the current code has in src/init_muscles right now. I only want the 
+You can discard the controller (keyboard inputs) in target_muscle_structure.
+
+
+From the current code keep:
+the file structure (e.g. src/init_muscles)
+targetX/Y-controllers, plot creation, debug line
+visualization for palm and torso.
+
+
+

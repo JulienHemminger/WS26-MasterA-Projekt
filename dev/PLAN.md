@@ -1,14 +1,12 @@
-"joint space dev"
+current code (src/, etc)
 
 * lost of superflous muscles. (14, we only need 6)
 * controller, plot creation, debug line
 * visu: palm and torso
 
-"muscle config"
+"target\_muscle\_structure/"
 
-* poor project structure
-
-bring muscle config from "muscle config" to "joint space" thingy
+*
 
 # Step 1
 
