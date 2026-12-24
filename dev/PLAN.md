@@ -1,5 +1,25 @@
 ### Implement ROADMAP for controller
 
+**keep retrying?**
+
+**re-do the first steps with ik-setup (from scratch or convert existing to IK-setup) : YESSS**
+
+* (shoulder only) with (claude output, etc), rn my "shoulder\_xy" is just wonky mess
+
+- TODO can i better extend/build upon it then?
+
+**do wrist only**
+
+* i did shoulder -> shoulder + elbow
+* what if i did elbow only (e.g. fixed upper arm?)
+
+##### Later
+
+when i have **unreachable points** do i
+
+* transform targetXY to a reachable targetXY point?
+* modify the controller to get as close as possible for unreachable points?
+
 ##### Fine tune muscle/damping/bone/angle params
 
 idk why the shoulder angle range is diff now (in muscle\_config it was at most 90°, but now it makes almost 180°)
