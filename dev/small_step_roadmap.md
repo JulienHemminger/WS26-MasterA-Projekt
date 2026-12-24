@@ -125,13 +125,13 @@ Chain together sequential target points in the 2D plane to make the fingertip fo
 ### Step 4.6: High-Order N-gon Path (100-gon / Circle Approximation)
 
 * **Description:** Make the fingertip move along a 100-sided polygon path (approximating a circle) in the 2D plane. Every time the simulation is run, a new center point $((X_0, Y_0)$) and radius $(R \in [0.08\text{ m}, 0.15\text{ m}]$) are randomly generated in the reachable range.
+
 * **Muscle Control Feature:**
   * Actuate shoulder muscles, elbow monoarticulars, biarticular muscles, and wrist flexors/extensors (`BEE`, `BEF`).
+
 * **Testing & Error Script:**
   * **Script:** `tests/test_circle_100gon.m`
   * Plot $(\text{error}(t) = \left|\sqrt{(X_f(t)-X_0)^2 + (Y_f(t)-Y_0)^2} - R\right|$) over time.
-
-
 
 * Steuerung bauen, um einen Kreis (fixer Mittelpunkt, fixer Radius, also eventuell hardcoden)
   mit den Fingerspitzen zu zeichnen.

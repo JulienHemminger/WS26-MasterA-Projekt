@@ -18,8 +18,6 @@ is obviously not 100% realistic/human-like (e.g. real humans move their limbs di
 
 arm never goes out of z-plane. is much simpler (less redundancy, less muscles..), we dont need full 3D for drawing on wall/white\_board
 
-
-
 #### angle limits
 
 positive angle=counter clockwise
@@ -74,6 +72,16 @@ maybe double check joint angle limits/ranges, muscle forces, etc.
 
 at some point i will have to find better damping parameters, etc e.g. "damping time" in "controller\_settings.m". in some configurations it causes the arm to lift to much/to little (pretty small error=0.05 tho), often causes jittering when target is close
 
+#### Move Fingertip Along Polygonal Chain (chain of points)
+
+Move fingertip
+
+### Move fingertip along triangles, squares, pentagons, octagons, 100-gons(circle approximation), etc.
+
+maybe: make "drawing" faster and more accurate
+
+maybe: Strichmännchen malen, Schreibschrift schreiben
+
 ## Vortrag
 
 **Motivation or potential research question that can be answered with this project**
@@ -98,4 +106,6 @@ Was müsste man tun, damit es biologisch realistisch wird?**
 * a real human standing in front of a blackboard doesnt move like this. movements are mostly 2d but theres also a bit of mov\&rot in 3d (we sorta ignore this)
 
 * our basic 2d "arm" is obviously not equivalent to a real human arm (3d, different joints, way more muscles, etc).
+
+*
 
