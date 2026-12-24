@@ -22,19 +22,32 @@ end
 
 target_x = evalin('base', 'elbow_x_target');
 target_y = evalin('base', 'elbow_y_target');
+target_shoulder_angle = atan2(target_y, target_x) + pi / 2;
+target_shoulder_angle = atan2(sin(target_shoulder_angle), ...
+    cos(target_shoulder_angle));
+configured_shoulder_angle = evalin('base', 'elbow_xy_shoulder_target');
+shoulder_angle_error = atan2( ...
+    sin(configured_shoulder_angle - target_shoulder_angle), ...
+    cos(configured_shoulder_angle - target_shoulder_angle));
+if abs(shoulder_angle_error) > 1e-10
+    error('The configured elbow target angle does not match the IK solution.');
+end
+current_shoulder_angle = atan2(elbow_x_global, -elbow_y_global);
 tracking_error = sqrt((elbow_x_global - target_x).^2 + ...
     (elbow_y_global - target_y).^2);
 
 sample_indices = unique(round(linspace(1, numel(time_x), min(20, numel(time_x)))));
 fprintf('\nElbow XY tracking samples (global coordinates):\n');
-fprintf('%10s %14s %14s %14s %14s %14s\n', ...
+fprintf('IK target shoulder angle: %+.6f rad\n', target_shoulder_angle);
+fprintf('%10s %14s %14s %14s %14s %14s %14s\n', ...
     'Time (s)', 'Elbow X (m)', 'Target X (m)', ...
-    'Elbow Y (m)', 'Target Y (m)', 'Error (m)');
+    'Elbow Y (m)', 'Target Y (m)', 'Theta1 (rad)', 'Error (m)');
 for i = 1:numel(sample_indices)
     sample = sample_indices(i);
-    fprintf('%10.4f %+14.6f %+14.6f %+14.6f %+14.6f %14.6f\n', ...
+    fprintf('%10.4f %+14.6f %+14.6f %+14.6f %+14.6f %+14.6f %14.6f\n', ...
         time_x(sample), elbow_x_global(sample), target_x, ...
-        elbow_y_global(sample), target_y, tracking_error(sample));
+        elbow_y_global(sample), target_y, current_shoulder_angle(sample), ...
+        tracking_error(sample));
 end
 
 figure;

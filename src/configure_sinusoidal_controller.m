@@ -42,6 +42,7 @@ for i = 1:numel(constant_blocks)
     variable = strtrim(get_param(block, 'Value'));
     if ~isempty(regexp(variable, '^mode_[A-Za-z0-9_]+$', 'once'))
         mode_blocks{end + 1} = block;
+        assignin('base', variable, 1);
     end
 end
 

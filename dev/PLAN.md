@@ -1,3 +1,5 @@
+remove all debug lines (dont reall need them)
+
 ### Implement ROADMAP for controller
 
 **keep retrying?**

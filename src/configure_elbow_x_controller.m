@@ -177,6 +177,7 @@ else
     set_param([shoulder '/SFExcitationLimit'], ...
         'UpperLimit', num2str(excitation_limit, 17), 'LowerLimit', '0');
 end
+set_param([shoulder '/ElbowXTarget'], 'Value', 'elbow_x_target');
 connect_feedback_blocks(shoulder);
 connect_override(shoulder, 'SEExcitationLimit', 'Subsystem1');
 connect_override(shoulder, 'SFExcitationLimit', 'Subsystem2');
