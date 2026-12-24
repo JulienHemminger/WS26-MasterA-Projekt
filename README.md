@@ -1,45 +1,86 @@
 # WS26-MasterA-Projekt
 
+## Getting started
+
+In MATLAB, set the project root as the current folder, then run these commands in the Command Window:
+
+```matlab
+addpath('src', 'models', 'src\init_muscles\', 'tests')
+open_system('TwoSegmentArm_Musclesr2020a')
+test_wrist_xy
+```
+
+Other testing scripts (see tests/) migth work or not. Sometimes when setting up new tests i(J) broke old ones.
+
+## Infos
+
+is obviously not 100% realistic/human-like (e.g. real humans move their limbs differently, even drawing on wall is motion in 3d, etc..)
+
+arm never goes out of z-plane. is much simpler (less redundancy, less muscles..), we dont need full 3D for drawing on wall/white\_board
+
+#### angle limits
+
+positive angle=counter clockwise
+
+* shoulder 0° means upper arm down/negative z.&#x20;
+* elbow 0° means lower arm parallel to upper arm
+* wrist 0° means finger parallel to lower arm
+
+###### values
+
+* Shoulder Flexor (SF): $0^\circ \to +90^\circ$.
+* Shoulder Extensor (SE): $0^\circ \to -90^\circ$.
+* Elbow Flexor (EF): $0^\circ \to +150^\circ$.
+* Elbow Extensor (EE): $+150^\circ \to 0^\circ$.
+* Wrist Flexor (WF): $0^\circ \to +60^\circ$.
+* Wrist Extensor (WE): $0^\circ \to -60^\circ$.
+
+##### lengths
+
+* upper arm: 0.335
+* lower arm: 0.263
+* finger(includes palm): 0.18
+  * d 0.09, Mass 0.5, I 0.0014
+
 ## Implementierung
 
-### Muskelsteuerung per Tastatur
+##### do we model fingertip?
 
-Beim Simulationsstart öffnet sich ein
-Tastaturfenster. Solange das Fenster fokussiert ist, aktiviert das Drücken
-einer Taste den zugehörigen Muskel mit dem maximalen Ansteuerungssignal
-(u = 1); beim Loslassen wird das Signal auf 0 gesetzt.
+(Julien: i tend to NO)
 
-| Taste | Muskel              |
-| ----- | ------------------- |
-| A     | Hand - Flexor       |
-| S     | Hand - Extensor     |
-| D     | Schulter - Flexor   |
-| F     | Schulter - Extensor |
-| G     | Unterarm - Flexor   |
-| H     | Unterarm - Extensor |
+right now only shoulder & elbow muscles are controlled. and it hits targetXY with wrist position. fingertip just hangs loose at the arm. its not controlled/measured, etc.
 
-Beim Fokusverlust des Tastaturfensters und beim Schließen der Simulation
-werden alle Muskelaktivierungen auf 0 gesetzt.
+* Pro
+  * allows fingertip to reach some pos, which would be unreachable with just elbow+wrist
 
-~~\* Arm und Muskeln fertig bauen (Schulter, Handgelenk usw.).~~
+* Con
+  * in real life when drawing on board, wrist rotates only a little.
+  * 3 DOFs but only 2 constraints (targetX, targetY). creates redundancy. for every target now infinite arm configs reach it
+    * we have to choose one extra constraint (e.g. keep finger straight - so i.e. no finger, just lower arm extension) to get unique arm solution
 
-* Muskeln parametrisieren und initialisieren,
-  in der Literatur nachschauen, wie man die parametrisieren muss. angle limits per joint? e.g. upper arm cannot be inside lower arm
-  * to test: controller der range-of-motion abtastet? oder mit key input?
+#### handle unreachable target points, e.g. by
 
-* Eventuell andere Visualisierung:
-  den Arm menschenähnlicher aussehen lassen und Muskeln sichtbar machen,
-  Torso-block hinzufügen – ist auch nützlich zum Testen und Debuggen.
+* transform unreachable targetXY to a reachable closestXY point?
+* modify the controller to get as close as possible for unreachable points?
+  * controller right now assumes reachable points, calculates positions/angles and moves the muscles there.
 
-* Steuerung bauen, um einen Kreis (fixer Mittelpunkt, fixer Radius, also eventuell hardcoden)
-  mit den Fingerspitzen zu zeichnen.
+##### Fine tune muscle/damping/bone/angle params
 
-* Wenn Zeit bleibt: Kreise mit beliebigen Mittelpunkten zeichnen.
+maybe double check joint angle limits/ranges, muscle forces, etc.
 
-* Wenn Zeit bleibt: Kreise mit beliebigem Radius zeichnen.
+* in some cases theyre non-realistic (our entire arm is un-realistic but still..) and dont match experimental values to get required range of motion
 
-* Wenn Zeit bleibt: auf allgemeine Pfade verallgemeinern
-  (z. B. Ellipsen, Quadrate, Strichmännchen malen, Schreibschrift schreiben?).
+at some point i will have to find better damping parameters, etc e.g. "damping time" in "controller\_settings.m". in some configurations it causes the arm to lift to much/to little (pretty small error=0.05 tho), often causes jittering when target is close
+
+#### Move Fingertip Along Polygonal Chain (chain of points)
+
+Move fingertip
+
+### Move fingertip along triangles, squares, pentagons, octagons, 100-gons(circle approximation), etc.
+
+maybe: make "drawing" faster and more accurate
+
+maybe: Strichmännchen malen, Schreibschrift schreiben
 
 ## Vortrag
 
@@ -57,4 +98,14 @@ Welche Annahmen sind biologisch, welche nicht (sind also Vereinfachungen)?
 Was müsste man tun, damit es biologisch realistisch wird?**
 
 * lenghts of upper/lower arm and hand+fingers are realistic
+
+* see PLAN.md in commit "validify bone/joint/DOF configuration" in "julien-dev-selfmade".
+
+* our arm is fixed in z-plane (only movement & rotations in this plane)
+
+* a real human standing in front of a blackboard doesnt move like this. movements are mostly 2d but theres also a bit of mov\&rot in 3d (we sorta ignore this)
+
+* our basic 2d "arm" is obviously not equivalent to a real human arm (3d, different joints, way more muscles, etc).
+
+*
 
