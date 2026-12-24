@@ -69,36 +69,7 @@ Muscles that actuate both the shoulder and elbow joints are controlled. The wris
 
 ***
 
-## 3. Shoulder + Elbow + Wrist Joint Rotation (Fingertip Position Control)
-
-Muscles actuating the shoulder, elbow, and wrist joints are all controlled.
-
-### Step 3.1: Move Fingertip Target X (1 Target Coordinate, 1 Free Coordinate)
-
-* **Description:** Make the fingertip's x-position reach a target X position ($(X = X_{target}$)). The y coordinate of the fingertip is free to do whatever. Every time the simulation is run, a new $(X_{target}$) is randomly generated in the reachable range ($(X_{target} \in [-0.75\text{ m}, 0.75\text{ m}]$)).
-* **Muscle Control Feature:**
-  * Actuate shoulder muscles, elbow monoarticulars, biarticular muscles, and wrist flexors/extensors (`BEE`, `BEF`).
-* **Testing & Error Script:**
-  * **Script:** `tests/test_fingertip_x.m`
-  * Plot $(\text{error}(t) = |X_{fingertip}(t) - X_{target}|$) over time.
-
-### Step 3.2: Move Fingertip Target Y (1 Target Coordinate, 1 Free Coordinate)
-
-* **Description:** Make the fingertip's y-position reach a target Y position ($(Y = Y_{target}$)). The x coordinate of the fingertip is free to do whatever. Every time the simulation is run, a new $(Y_{target}$) is randomly generated in the reachable range ($(Y_{target} \in [0.0\text{ m}, 0.75\text{ m}]$)).
-* **Muscle Control Feature:**
-  * Actuate shoulder muscles, elbow monoarticulars, biarticular muscles, and wrist flexors/extensors (`BEE`, `BEF`).
-* **Testing & Error Script:**
-  * **Script:** `tests/test_fingertip_y.m`
-  * Plot $(\text{error}(t) = |Y_{fingertip}(t) - Y_{target}|$) over time.
-
-### Step 3.3: Move Fingertip Target X and Y (2 Target Coordinates, 0 Free Coordinates)
-
-* **Description:** Make the fingertip reach target X and Y positions ($(X = X_{target}, Y = Y_{target}$)). Every time the simulation is run, a new 2D target point $((X_{target}, Y_{target})$) is randomly generated in the reachable range ($(0.13\text{ m} \le \sqrt{X^2 + Y^2} \le 0.75\text{ m}$)).
-* **Muscle Control Feature:**
-  * Actuate shoulder muscles, elbow monoarticulars, biarticular muscles, and wrist flexors/extensors (`BEE`, `BEF`).
-* **Testing & Error Script:**
-  * **Script:** `tests/test_fingertip_xy.m`
-  * Plot $(\text{error}(t) = \sqrt{(X_{fingertip}(t) - X_{target})^2 + (Y_{fingertip}(t) - Y_{target})^2}$) over time.
+##
 
 ***
 
@@ -159,4 +130,16 @@ Chain together sequential target points in the 2D plane to make the fingertip fo
 * **Testing & Error Script:**
   * **Script:** `tests/test_circle_100gon.m`
   * Plot $(\text{error}(t) = \left|\sqrt{(X_f(t)-X_0)^2 + (Y_f(t)-Y_0)^2} - R\right|$) over time.
+
+
+
+* Steuerung bauen, um einen Kreis (fixer Mittelpunkt, fixer Radius, also eventuell hardcoden)
+  mit den Fingerspitzen zu zeichnen.
+
+* Wenn Zeit bleibt: Kreise mit beliebigen Mittelpunkten zeichnen.
+
+* Wenn Zeit bleibt: Kreise mit beliebigem Radius zeichnen.
+
+* Wenn Zeit bleibt: auf allgemeine Pfade verallgemeinern
+  (z. B. Ellipsen, Quadrate, Strichmännchen malen, Schreibschrift schreiben?).
 

@@ -26,21 +26,22 @@ Monoarticular Wrist Flexor (WF): Actuates wrist flexion ($0^\circ \to +60^\circ$
 Monoarticular Wrist Extensor (WE): Actuates wrist extension ($0^\circ \to -60^\circ$).
 
 lengths
+
 * upper arm: 0.335
 * lower arm: 0.263
-* finger(includes palm): 0.18 
+* finger(includes palm): 0.18
 
 ## Implementierung
 
-* Steuerung bauen, um einen Kreis (fixer Mittelpunkt, fixer Radius, also eventuell hardcoden)
-  mit den Fingerspitzen zu zeichnen.
+do we model fingertip? NO?
 
-* Wenn Zeit bleibt: Kreise mit beliebigen Mittelpunkten zeichnen.
+* Pro
+  * allows fingertip to reach some pos, which would be unreachable with just elbow+wrist
 
-* Wenn Zeit bleibt: Kreise mit beliebigem Radius zeichnen.
-
-* Wenn Zeit bleibt: auf allgemeine Pfade verallgemeinern
-  (z. B. Ellipsen, Quadrate, Strichmännchen malen, Schreibschrift schreiben?).
+* Con
+  * in real life when drawing on board, wrist rotates only a little.
+  * 3 DOFs but only 2 constraints (targetX, targetY). creates redundancy. for every target now infinite arm configs reach it
+    * we have to choose one extra constraint (e.g. keep finger straight - so i.e. no finger, just lower arm extension) to get unique arm solution
 
 ## Vortrag
 

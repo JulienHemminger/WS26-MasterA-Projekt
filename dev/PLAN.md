@@ -1,19 +1,4 @@
-remove all debug lines (dont reall need them)
-
-### Implement ROADMAP for controller
-
-**keep retrying?**
-
-**re-do the first steps with ik-setup (from scratch or convert existing to IK-setup) : YESSS**
-
-* (shoulder only) with (claude output, etc), rn my "shoulder\_xy" is just wonky mess
-
-- TODO can i better extend/build upon it then?
-
-**do wrist only**
-
-* i did shoulder -> shoulder + elbow
-* what if i did elbow only (e.g. fixed upper arm?)
+## Implement ROADMAP for controller
 
 ##### Later
 
