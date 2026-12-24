@@ -30,7 +30,6 @@ assignin('base', 'mode_SE', 1);
 assignin('base', 'mode_SF', 1);
 configure_target_init_callback(model_name, target_min, target_max);
 
-configure_debug_target_line(model_name);
 configure_global_elbow_position_sensor(model_name);
 configure_global_shoulder_position_sensor(model_name);
 ensure_global_x_input(model_name, shoulder);
@@ -377,35 +376,6 @@ else
     callback = sprintf('%s\n%s', callback, target_line);
 end
 set_param(model_name, 'InitFcn', callback);
-end
-
-function configure_debug_target_line(model_name)
-transform_path = [model_name '/DebugLineXF'];
-cylinder_path = [model_name '/DebugLineCyl'];
-transform_blocks = find_system(model_name, 'SearchDepth', 1, 'Name', 'DebugLineXF');
-cylinder_blocks = find_system(model_name, 'SearchDepth', 1, 'Name', 'DebugLineCyl');
-if xor(isempty(transform_blocks), isempty(cylinder_blocks))
-    error('Both DebugLineXF and DebugLineCyl must exist together in "%s".', model_name);
-end
-
-if isempty(transform_blocks)
-    % Rotate the cylinder's local Z axis onto the model's Y axis.
-    add_block('sm_lib/Frames and Transforms/Rigid Transform', transform_path, ...
-        'TranslationMethod', 'Cartesian', ...
-        'TranslationCartesianOffset', '[elbow_x_target 0 0]', ...
-        'RotationMethod', 'StandardAxis', 'RotationStandardAxis', '+X', ...
-        'RotationAngle', '-90');
-    add_block('sm_lib/Body Elements/Cylindrical Solid', cylinder_path, ...
-        'CylinderLength', '2', 'CylinderRadius', '0.002');
-    add_line(model_name, 'World Frame/RConn1', 'DebugLineXF/LConn1');
-    add_line(model_name, 'DebugLineXF/RConn1', 'DebugLineCyl/RConn1');
-else
-    set_param(transform_path, 'TranslationMethod', 'Cartesian', ...
-        'TranslationCartesianOffset', '[elbow_x_target 0 0]', ...
-        'RotationMethod', 'StandardAxis', 'RotationStandardAxis', '+X', ...
-        'RotationAngle', '-90');
-    set_param(cylinder_path, 'CylinderLength', '2', 'CylinderRadius', '0.002');
-end
 end
 
 function configure_global_elbow_position_sensor(model_name)

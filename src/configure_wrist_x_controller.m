@@ -23,7 +23,6 @@ assignin('base', 'mode_EF', 1);
 configure_wrist_position_sensor(model_name);
 configure_shoulder_wrist_feedback(model_name);
 configure_elbow_muscle_overrides(model_name, excitation_limit);
-configure_wrist_target_debug_line(model_name);
 configure_target_init_callback(model_name, target_min, target_max);
 end
 
@@ -265,21 +264,6 @@ if line_handle == -1
 elseif get_param(line_handle, 'SrcPortHandle') ~= source_port
     delete_line(line_handle);
     add_line(system, source_port, destination_port, 'autorouting', 'on');
-end
-end
-
-function configure_wrist_target_debug_line(model_name)
-debug_line = [model_name '/DebugLineXF'];
-if ~isempty(find_system(model_name, 'SearchDepth', 1, 'Name', 'DebugLineXF'))
-    set_param(debug_line, 'TranslationCartesianOffset', '[wrist_x_target 0 0]');
-end
-debug_y_names = {'DebugLineYF', 'DebugLineYCyl'};
-for i = 1:numel(debug_y_names)
-    blocks = find_system(model_name, 'SearchDepth', 1, ...
-        'Name', debug_y_names{i});
-    for j = 1:numel(blocks)
-        delete_block(blocks{j});
-    end
 end
 end
 

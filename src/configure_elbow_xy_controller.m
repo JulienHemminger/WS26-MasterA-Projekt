@@ -34,7 +34,7 @@ assignin('base', 'elbow_xy_shoulder_target', target_shoulder_angle);
 
 configure_global_elbow_y_input(model_name, shoulder);
 configure_global_elbow_y_logger(model_name);
-configure_target_xy_debug_line(model_name);
+remove_debug_lines(model_name);
 configure_xy_feedback_blocks(shoulder, target_radius, position_gain, ...
     velocity_gain, integral_gain, excitation_limit);
 configure_target_init_callback(model_name, target_radius);
@@ -264,20 +264,11 @@ elseif get_param(line_handle, 'SrcPortHandle') ~= source_ports.Outport(2)
 end
 end
 
-function configure_target_xy_debug_line(model_name)
-transform_path = [model_name '/DebugLineXF'];
-transform_blocks = find_system(model_name, 'SearchDepth', 1, 'Name', 'DebugLineXF');
-if numel(transform_blocks) ~= 1
-    error('Expected exactly one "DebugLineXF" block in "%s".', model_name);
-end
-
-set_param(transform_path, 'TranslationMethod', 'Cartesian', ...
-    'TranslationCartesianOffset', '[elbow_x_target elbow_y_target 0]');
-
-obsolete_blocks = {'DebugLineYF', 'DebugLineYCyl'};
-for i = 1:numel(obsolete_blocks)
+function remove_debug_lines(model_name)
+debug_blocks = {'DebugLineXF', 'DebugLineCyl', 'DebugLineYF', 'DebugLineYCyl'};
+for i = 1:numel(debug_blocks)
     blocks = find_system(model_name, 'SearchDepth', 1, ...
-        'Name', obsolete_blocks{i});
+        'Name', debug_blocks{i});
     for j = 1:numel(blocks)
         delete_block(blocks{j});
     end
